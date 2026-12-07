@@ -1,26 +1,280 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ──────────────────────────────────────────────────────────────
+   CASITA — design tokens
+   A Colombian colonial storybook: burgundy timber, parchment walls,
+   olive courtyards, terracotta roofs and warm cream light.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* The five brand colours */
+  --color-burgundy: #722f3e;
+  --color-parchment: #d8c3a5;
+  --color-olive: #68734b;
+  --color-terracotta: #c47750;
+  --color-cream: #e8d9c5;
+
+  /* Supporting tints & shades derived from the brand colours.
+     (Existing class names are kept so every component re-skins.) */
+  --color-paper: #f2e8d9; /* page base: a lighter tint of Warm Cream */
+  --color-ivory: #e8d9c5; /* = Warm Cream */
+  --color-sand: #d8c3a5; /* = Warm Parchment */
+  --color-beige: #c6ab86;
+  --color-clay: #722f3e; /* = Deep Burgundy */
+  --color-sage: #8f9773; /* olive tint */
+  --color-moss: #68734b; /* = Olive Green */
+  --color-rose: #d99a86; /* terracotta tint, used for bougainvillea */
+  --color-earth: #4a2c27;
+  --color-ink: #2b1b18;
+  --color-candle: #d9a441; /* candlelight — flame & butterflies only */
+  --color-line: rgb(74 44 39 / 0.18);
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-dmsans), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+
+  --ease-casita: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-paper);
+    /* aged-paper vignette: warmer, darker towards the edges */
+    background-image:
+      radial-gradient(120% 80% at 50% 0%, transparent 60%, rgb(196 119 80 / 0.06)),
+      radial-gradient(90% 60% at 100% 100%, rgb(114 47 62 / 0.04), transparent 70%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-terracotta);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Small tracked uppercase label used across the site */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 1600px;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+  .arch {
+    border-radius: 9999px 9999px 0 0;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  /* Bracketed placeholder copy — easy to spot, easy to replace */
+  .tbc {
+    color: rgb(114 47 62 / 0.9);
+    font-style: italic;
+    text-decoration: underline dotted rgb(114 47 62 / 0.45);
+    text-underline-offset: 4px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  /* Handwritten annotation voice */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.1;
+  }
+  /* A sheet of vintage paper: for journal pages, notes and labels */
+  .paper-sheet {
+    background-color: #f6eee1;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgb(196 119 80 / 0.07), transparent 38%),
+      radial-gradient(circle at 82% 78%, rgb(114 47 62 / 0.05), transparent 42%),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgb(74 44 39 / 0.05) 31px 32px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 24px 40px -28px rgb(74 44 39 / 0.45),
+      0 2px 6px rgb(74 44 39 / 0.08);
+  }
+  .paper-plain {
+    background-color: #f6eee1;
+    background-image: radial-gradient(circle at 20% 15%, rgb(196 119 80 / 0.08), transparent 45%);
+    box-shadow: 0 18px 34px -24px rgb(74 44 39 / 0.5), 0 2px 5px rgb(74 44 39 / 0.08);
+  }
+  /* A strip of washi tape holding a photo to the page */
+  .tape {
+    position: absolute;
+    width: 92px;
+    height: 26px;
+    background: rgb(216 195 165 / 0.78);
+    box-shadow: 0 1px 2px rgb(74 44 39 / 0.15);
+    mask-image: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+  }
+  /* Instant-photo style print */
+  .print {
+    background: #fbf6ee;
+    padding: 10px 10px 34px;
+    box-shadow: 0 20px 34px -22px rgb(43 27 24 / 0.55), 0 2px 4px rgb(43 27 24 / 0.1);
+  }
+  /* Topographic contour texture, echoing site-survey drawings */
+  .contours {
+    background-image: url("/textures/contours.svg");
+    background-size: 900px auto;
+    background-repeat: repeat;
+  }
+}
+
+/* Header colour: ink by default, paper over any hero marked data-header-dark */
+.site-header {
+  color: var(--color-ink);
+}
+body:has([data-header-dark]) .site-header:not(.is-scrolled) {
+  color: var(--color-paper);
+}
+
+/* Returning visitors (same session) skip the intro */
+html[data-intro-seen="1"] .casita-loader {
+  display: none;
+}
+
+/* Paper grain — one fixed layer over the whole site */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Botanical life: leaves and flowers sway from their stems */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.6deg); }
+}
+@keyframes sway-soft {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1.4deg) translateY(-1px); }
+}
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite; }
+.sway-soft { transform-box: fill-box; transform-origin: 50% 100%; animation: sway-soft 8s ease-in-out infinite; }
+.sway-left { transform-box: fill-box; transform-origin: 100% 50%; animation: sway 7s ease-in-out infinite; }
+.sway-right { transform-box: fill-box; transform-origin: 0% 50%; animation: sway 7.5s ease-in-out infinite; }
+@keyframes flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.3); }
+}
+/* butterfly wings fold towards the body */
+.wing-l { transform-box: view-box; transform-origin: 20px 20px; animation: flap 0.36s ease-in-out infinite; }
+.wing-r { transform-box: view-box; transform-origin: 20px 20px; animation: flap 0.36s ease-in-out infinite; }
+@keyframes glow {
+  0%, 100% { opacity: 0.85; }
+  45% { opacity: 1; }
+  70% { opacity: 0.75; }
+}
+.glow { animation: glow 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sway, .sway-soft, .sway-left, .sway-right, .wing-l, .wing-r, .glow { animation: none; }
+}
+
+/* Carved timber door leaves of the Casita (see CasitaHouse / ChapterDoors) */
+.door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: block;
+  background-color: #722f3e;
+  background-image:
+    radial-gradient(circle, rgb(217 164 65 / 0.8) 0 1.1px, transparent 1.6px),
+    repeating-linear-gradient(90deg, transparent 0 8px, rgb(40 12 18 / 0.38) 8px 9px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(0 0 0 / 0.22));
+  background-size: 50% 14%, auto, auto;
+  background-position: center 6%, 0 0, 0 0;
+  box-shadow: inset 0 0 0 2px rgb(40 12 18 / 0.45), inset 0 0 14px rgb(0 0 0 / 0.3);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.door-leaf-l { left: 0; transform-origin: 0% 50%; }
+.door-leaf-r { right: 0; transform-origin: 100% 50%; }
+.shutter {
+  display: block;
+  background-color: #68734b;
+  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.08) 0 2px, transparent 2px 7px, rgb(30 34 18 / 0.35) 7px 8px);
+  box-shadow: inset 0 0 0 3px #4b5434;
+  backface-visibility: hidden;
+}
+.door-ring {
+  position: absolute;
+  top: 58%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1.5px solid #d9a441;
+  opacity: 0.85;
+}
+
+/* sound toggle equaliser */
+@keyframes sound-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.sound-bar { animation: sound-bar 0.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sound-bar { animation: none; height: 10px; }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<rect width="1600" height="1000" fill="#2b1b18"/>
+<path d="M1180 640 V330 A140 140 0 0 1 1460 330 V640" fill="none" stroke="#6b5048" stroke-width="2"/>
+<line x1="1120" y1="640" x2="1520" y2="640" stroke="#6b5048" stroke-width="2"/>
+<text x="1320" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#e8d9c5" opacity="0.8">[Site-visit photograph]</text>
+<text x="1320" y="472" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="4" fill="#e8d9c5" opacity="0.55">TO BE ADDED</text>
+</svg>

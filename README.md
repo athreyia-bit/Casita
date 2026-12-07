@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CASITA — Digital Portfolio
 
-## Getting Started
+The website for **CASITA**, a psychology-based family retreat and workshop centre. It's an interior design thesis whose concept draws on the Casita in Disney's *Encanto*. The site is an interactive Colombian architectural storybook in five chapters:
 
-First, run the development server:
+| Chapter | Route | Contains |
+|---|---|---|
+| I · The Foundation | `/` | the story behind CASITA (problem ↔ solution), research journal, inspiration, Enter CASITA |
+| II · The Discovery | `/case-studies` | literature + live case studies |
+| III · The Soul of Casita | `/concept` | concept, moodboard, material board |
+| IV · The Blueprint | `/planning` | zoning, adjacency, plans and sections |
+| V · Step Inside | `/renders` | 3D model (to come) and renderings |
+
+Chapter names, numerals and subtitles live in `nav` in `src/content/site.ts`.
+
+Built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide**.
+
+---
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # production build (every page is prerendered as static)
+npm start            # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where everything lives
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  content/            ← ALL text, images and data. Edit these, not the layouts.
+    site.ts           project + student details (name, SRN, semester, subject) + navigation
+    media.ts          every image, by role (swap placeholders for real files here)
+    home.ts           hero, problem, solution, philosophy, research, users, insights
+    caseStudies.ts    Literature Study 1 (Maggie's Manchester), Literature Study 2 (Compos Mentis), Live Case Study (Amaha)
+    concept.ts        Encanto parallels, narrative, moodboard, palette, materials
+    planning.ts       diagram groups, adjacency matrix data, plan sets
+    renders.ts        renders, model ↔ render comparison, model views
+    types.ts          shapes of the content above
+  app/                one folder per page (route)
+  components/
+    gallery/          Lightbox, Figure (image + reveal + caption), Filmstrip
+    layout/           Header, Footer, Loader, Logo, Providers
+    illustration/     the storybook artwork (see below)
+    sound/            optional ambient sound + its toggle
+    sections/         PageHero, NextChapter, Marquee, CasitaDrawing
+    home/ case-studies/ concept/ planning/ renders/   page-specific pieces
+    ui/               SmartImage, SectionHeading, Rich (placeholder text)
+public/
+  diagrams/           placeholder drawings (SVG); replace with your own
+  textures/           contour-line background
+scripts/
+  generate-placeholders.mjs   regenerates the placeholder drawings
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Replacing placeholder content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Text
+Any text in `[square brackets]` shows on the site as **placeholder copy**: italic and burgundy with a dotted underline, so the gaps are easy to spot. Replace the bracketed text in `src/content/*.ts` and the styling goes away by itself.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Search the project for `[` inside `src/content` to find every remaining gap.
 
-## Deploy on Vercel
+### Images
+1. Put your files in `public/images/`, for example `public/images/renders/lounge.jpg`.
+2. In `src/content/media.ts`, change the entry for that role to a local file:
+   ```ts
+   livingWarm: local("/images/renders/lounge.jpg", "Family lounge, evening light"),
+   ```
+   Or set the image directly in a content file, e.g. in `renders.ts`:
+   ```ts
+   { src: "/images/renders/lounge.jpg", alt: "Family lounge", title: "Family lounge", category: "Interior", emphasis: "hero" }
+   ```
+3. If a path is wrong, the site shows a labelled "Image missing" plate with the path, so it's obvious what needs fixing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Every temporary photo is from Unsplash and marked `placeholder: true`. Once all of them are replaced, you can delete the `images.remotePatterns` entry in `next.config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Drawings (zoning, adjacency, plans)
+Export your drawings as PNG, JPG or SVG. Either overwrite the files in `public/diagrams/` with the same names, or point the `diagram("…")` entries in `planning.ts`, `concept.ts` and `caseStudies.ts` at your new files. Drawings are shown with `object-contain`, so nothing gets cropped. In the lightbox they can be zoomed (+/−, double-click, drag to pan).
+
+### Adjacency matrix
+The interactive matrix in *Zoning & Plans* is generated from `spaces` and `adjacencies` in `src/content/planning.ts`. Rename the spaces and set each pair's weight:
+`2` essential · `1` desirable · `0` neutral · `-1` keep apart.
+
+---
+
+## The storybook artwork
+
+All the illustration is hand-built SVG and CSS in `src/components/illustration/`, so nothing needs an image file:
+
+| Component | What it is | Use it for |
+|---|---|---|
+| `CasitaHouse` | The illustrated Colombian colonial house: tile roof, timber balcony, shutters that open, bell-tower, bougainvillea, palms, banana leaves, and doors that swing open in 3D. Layers drift with the pointer. | Props: `open` (doors), `doorProgress` (drive the doors from scroll), `onDoorClick`, `pointer` (parallax), `butterflies`, `foreground`, `animateIn`. Used in the hero, *Enter CASITA* and the footer. |
+| `WindowFrame` | A timber window around any image, with shutters that open on scroll and optional bougainvillea. | Wrap photos: `<WindowFrame shape="arch" flowers="right">…</WindowFrame>` |
+| `Botanical` | Bougainvillea branch, banana leaf, fern or sprig. | Corner decorations (`kind`, `flip`, `sway`). |
+| `Annotation` | A handwritten (Caveat) margin note with an arrow that draws itself on scroll. | `<Annotation arrow="down-left">note</Annotation>` |
+| `DottedPath` | A dotted route that draws itself on scroll. | Connecting items on a page. |
+| `Butterfly` | A small butterfly on a slow flight loop. | Decoration only. |
+
+Colours inside the illustrations use the brand palette. The house's colours are the `C` object at the top of `CasitaHouse.tsx`.
+
+### Interactions
+- **Open the doors** (home hero): the doors swing in, the view moves through the doorway in a warm light, and you land at *The story behind CASITA*. Clicking the drawn door does the same.
+- **Cursor** (desktop mouse only, off with reduced motion): a small ring follows the normal cursor. Over an element with `data-cursor="flower"` it becomes a bloom; over `data-cursor="open"` it reads OPEN. Add those attributes to any new element.
+- **Page turns**: moving between chapters turns a parchment page showing the chapter name (`src/app/template.tsx`). The first page of a visit uses the intro loader instead.
+- **Ambient sound**: the equaliser button in the header turns on a soft breeze, birdsong, and a door creak when the doors open. It is generated in the browser (no audio files), is **off by default, never autoplays**, and isn't remembered between visits (`src/components/sound/AmbientSound.tsx`).
+
+## Adding things later
+
+| To add… | Do this |
+|---|---|
+| A 4th case study | Copy an object in `caseStudies.ts` and give it a new `slug`. The index, detail page and prev/next links update automatically. Set `kind`, `label`, and optionally `headings` (section names), `facts` (hero fact file), `sheet` (full A3 sheet at the end) and `sources`. Drawings cropped from the A3 sheets live in `public/images/case-studies/<study>/`; the Amaha photo slots are placeholders in `public/images/case-studies/amaha/` — replace those files (or the `toAdd(...)` entries) with site-visit photos. |
+| The 3D / SketchUp model | Replace the dashed placeholder panel in `src/components/home/EnterCasita.tsx` (text in `enterCasita` in `home.ts`), and add the viewer to `/renders`. |
+| More renders | Add objects to `renders` in `renders.ts`. New `category` values appear as filters automatically. |
+| Moodboard images | Add to `moodboard` in `concept.ts` (`size`: sm / md / tall / wide / lg; `tags` drive the filters). |
+| Materials | Add to `materials` in `concept.ts`. |
+| More drawings | Add a `Media` item to a group's `items` (more sheets) or a new group to `diagramGroups` (a new tab). |
+| A new page (About, Contact, Design Development, Walkthrough video…) | Create `src/app/<name>/page.tsx` using `PageHero`, `SectionHeading`, `Figure`, `Filmstrip`, `NextChapter`, then add it to `nav` in `site.ts`. It appears in the header, the mobile menu, the footer, the home-page chapter doors and the "next chapter" links. |
+| Videos | Drop an `.mp4` in `public/` and use a `<video>` inside any section; the lightbox can be extended the same way. |
+
+---
+
+## Design notes
+
+- **Palette:** Deep Burgundy `#722F3E`, Warm Parchment `#D8C3A5`, Olive Green `#68734B`, Terracotta `#C47750`, Warm Cream `#E8D9C5`, plus tints derived from them (tokens in `src/app/globals.css`). Terracotta is used for fills and lines; small text uses burgundy for contrast.
+- **Type:** Cormorant Garamond (headings), DM Sans (body), Caveat (handwritten annotations, class `hand`).
+- **Paper:** `paper-sheet` (ruled journal page), `paper-plain`, `print` (photo print) and `tape` utility classes in `globals.css`.
+- **Encanto, kept subtle:** arched "Casita door" frames, a candle-flame mark, chapter doors that swing open, and the film's ideas (doors, courtyard, candle, cracks) presented as spatial principles rather than characters or imagery.
+- **Motion:** clip-path image reveals, masked headline reveals, a parallax hero, a pinned horizontal "film to floor plan" sequence, a one-time intro loader per session, and page fades. Visitors with "reduce motion" turned on get static versions.
+- **Accessibility:** skip link, keyboard-operable lightbox / slideshow / compare slider, ARIA tabs and states, visible focus rings, alt text on every image.
+
+The concept is inspired by Disney's *Encanto*. This is an academic project and isn't affiliated with Disney. No film imagery is used.

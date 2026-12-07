@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Temporary placeholder photography is served from Unsplash.
+    // Once real project images live in /public/images this entry can go.
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+    ],
+    qualities: [75, 90],
+  },
   turbopack: {
     rules: {
       "*.css": {

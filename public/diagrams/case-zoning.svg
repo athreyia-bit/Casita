@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+<defs>
+  <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2B1B18" stroke-opacity=".05"/></pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1600" height="1100" fill="#F6EEE1"/>
+<rect width="1600" height="1100" fill="url(#g)"/>
+<rect x="30" y="30" width="1540" height="1040" fill="none" stroke="#2B1B18" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="660" y="640" width="460" height="170" fill="#8F9773" fill-opacity=".28" stroke="#8F9773" stroke-width="2"/>
+      <rect x="660" y="640" width="460" height="170" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="890" y="719" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >QUIET ZONE</text>
+      <text x="890" y="749" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Reflection · Library]</text><rect x="1120" y="500" width="340" height="310" fill="#D9A441" fill-opacity=".28" stroke="#D9A441" stroke-width="2"/>
+      <rect x="1120" y="500" width="340" height="310" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="1290" y="649" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >SERVICE ZONE</text>
+      <text x="1290" y="679" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Staff · Storage · Utility]</text><rect x="140" y="480" width="520" height="330" fill="#C47750" fill-opacity=".28" stroke="#C47750" stroke-width="2"/>
+      <rect x="140" y="480" width="520" height="330" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="400" y="639" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >OUTDOOR / COURT</text>
+      <text x="400" y="669" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Garden · Courtyard]</text><rect x="1120" y="120" width="340" height="380" fill="#D99A86" fill-opacity=".28" stroke="#D99A86" stroke-width="2"/>
+      <rect x="1120" y="120" width="340" height="380" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="1290" y="304" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >PRIVATE ZONE</text>
+      <text x="1290" y="334" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Sessions · Rest · Suites]</text><rect x="660" y="120" width="460" height="520" fill="#8C7B6B" fill-opacity=".28" stroke="#8C7B6B" stroke-width="2"/>
+      <rect x="660" y="120" width="460" height="520" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="890" y="374" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >SHARED ZONE</text>
+      <text x="890" y="404" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Workshops · Play · Dining]</text><rect x="140" y="120" width="520" height="360" fill="#D9A441" fill-opacity=".28" stroke="#D9A441" stroke-width="2"/>
+      <rect x="140" y="120" width="520" height="360" fill="none" stroke="#2B1B18" stroke-width="7" stroke-opacity=".85"/>
+      <text x="400" y="294" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="3" >PUBLIC ZONE</text>
+      <text x="400" y="324" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#8C7B6B" text-anchor="middle" font-weight="400" letter-spacing="0" font-style="italic">[Arrival · Reception · Gathering]</text><rect x="140" y="860" width="22" height="22" fill="#C47750" fill-opacity=".6"/><text x="172" y="877" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" >Public</text><rect x="330" y="860" width="22" height="22" fill="#D9A441" fill-opacity=".6"/><text x="362" y="877" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" >Shared</text><rect x="520" y="860" width="22" height="22" fill="#8F9773" fill-opacity=".6"/><text x="552" y="877" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" >Private / Quiet</text><rect x="710" y="860" width="22" height="22" fill="#D99A86" fill-opacity=".6"/><text x="742" y="877" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" >Outdoor</text><rect x="900" y="860" width="22" height="22" fill="#8C7B6B" fill-opacity=".6"/><text x="932" y="877" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" >Service</text>
+<g transform="translate(1130 950)">
+  <rect width="440" height="120" fill="#F6EEE1" stroke="#2B1B18" stroke-opacity=".5"/>
+  <line x1="0" y1="44" x2="440" y2="44" stroke="#2B1B18" stroke-opacity=".3"/>
+  <text x="20" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="4" >CASITA</text>
+  <text x="420" y="30" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#C47750" text-anchor="end" font-weight="700" letter-spacing="2" >PLACEHOLDER DRAWING</text>
+  <text x="20" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#2B1B18" text-anchor="start" font-weight="400" letter-spacing="0" font-style="italic">Case study — zoning analysis</text>
+  <text x="20" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8C7B6B" text-anchor="start" font-weight="400" letter-spacing="0" >Replace /public/diagrams/case-zoning.svg</text>
+</g>
+<g transform="translate(90 990)" stroke="#2B1B18" fill="none">
+  <circle r="26" stroke-opacity=".5"/><path d="M0 -22 L7 8 L0 3 L-7 8Z" fill="#2B1B18"/>
+  <text x="0" y="-34" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2B1B18" text-anchor="middle" font-weight="700" letter-spacing="0" >N</text>
+</g>
+<g transform="translate(150 1008)">
+  <rect x="0" y="0" width="40" height="8" fill="#2B1B18" stroke="#2B1B18"/><rect x="40" y="0" width="40" height="8" fill="#F6EEE1" stroke="#2B1B18"/><rect x="80" y="0" width="40" height="8" fill="#2B1B18" stroke="#2B1B18"/><rect x="120" y="0" width="40" height="8" fill="#F6EEE1" stroke="#2B1B18"/>
+  <text x="0" y="28" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2B1B18" text-anchor="middle" font-weight="400" letter-spacing="0" >0</text><text x="160" y="28" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2B1B18" text-anchor="middle" font-weight="400" letter-spacing="0" >[scale]</text>
+</g>
+</svg>
