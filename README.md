@@ -27,6 +27,30 @@ npm start            # serve the production build
 
 ---
 
+## Live site & deployment
+
+- **Live site:** https://casita-tan-nine.vercel.app
+- **Code:** https://github.com/athreyia-bit/Casita
+- **Hosting:** Vercel (Hobby), project `casita`, connected to the GitHub repo. It uses the Next.js preset, the repo root, and no environment variables.
+
+Deployments run automatically:
+
+- Every push to `main` builds and replaces the live site, usually within a minute.
+- Pushes to any other branch, and pull requests, get their own preview URL. Vercel posts it on the commit or pull request in GitHub.
+
+To publish a change:
+
+```bash
+npm run build        # check it builds before pushing
+git add -A
+git commit -m "Describe the change"
+git push             # goes live on Vercel automatically
+```
+
+To try something without touching the live site, push it to a branch (`git switch -c my-idea`, then `git push -u origin my-idea`) and open the preview link.
+
+---
+
 ## Where everything lives
 
 ```
