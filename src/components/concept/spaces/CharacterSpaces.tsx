@@ -59,14 +59,19 @@ function SpaceStory({ space: s }: { space: CharacterSpace }) {
     <article id={`space-${s.id}`} className="scroll-mt-28 border-t pt-12 md:pt-16" style={{ borderColor: `${s.color}40` }} aria-labelledby={`space-${s.id}-name`}>
       {/* the render: the main visual for the space, once supplied */}
       {s.render && (
-        <Figure
-          media={s.render}
-          aspect={s.render.frame ?? "aspect-[16/9]"}
-          sizes="(min-width: 1280px) 1200px, 100vw"
-          className="mb-12 md:mb-16"
-          label={`${s.number} · ${s.function}`}
-          from="left"
-        />
+        // Full width, but never taller than ~80% of the screen (keeps squarer renders in view)
+        <div
+          className="mx-auto mb-12 md:mb-16"
+          style={s.render.width && s.render.height ? { maxWidth: `calc(80svh * ${s.render.width / s.render.height})` } : undefined}
+        >
+          <Figure
+            media={s.render}
+            aspect={s.render.frame ?? "aspect-[16/9]"}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            label={`${s.number} · ${s.function}`}
+            from="left"
+          />
+        </div>
       )}
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">

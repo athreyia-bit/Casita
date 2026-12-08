@@ -118,6 +118,7 @@ export const characterSpaces: CharacterSpace[] = [
     ],
     color: "#68734B",
     motif: "highlands",
+    render: { src: "/images/spaces/highlands.jpg", alt: "The Highlands render: curving tiered grass terraces edged in patterned tiles, with cushions and hanging woven lanterns around a flowering tree, in a courtyard of terracotta paving and brick piers", width: 1302, height: 1208, frame: "aspect-[651/604]" },
     note: "pause, settle in, feel protected",
   },
   {
@@ -132,6 +133,7 @@ export const characterSpaces: CharacterSpace[] = [
     ],
     color: "#722F3E",
     motif: "nest",
+    render: { src: "/images/spaces/nest.jpg", alt: "The Nest render: a circular sunken seating pod with cushions around a small fountain, set behind tall timber slat screens with bougainvillea above", width: 1600, height: 740, frame: "aspect-[80/37]" },
     note: "sit together, listen, understand",
   },
   {
@@ -146,6 +148,7 @@ export const characterSpaces: CharacterSpace[] = [
     ],
     color: "#B5843C",
     motif: "hearth",
+    render: { src: "/images/spaces/hearth.jpg", alt: "The Hearth render: a kitchen with a burgundy island, cream cabinets, patterned tile splash, woven pendant lights, brick piers and a dining table", width: 1600, height: 745, frame: "aspect-[320/149]" },
     note: "healing through nourishment",
   },
   {
@@ -160,6 +163,7 @@ export const characterSpaces: CharacterSpace[] = [
     ],
     color: "#C98A7A",
     motif: "valley",
+    render: { src: "/images/spaces/valley.jpg", alt: "Blooming Valley render: a garden path along a plastered wall with brick piers, planters, a potting cart, tomato plants, hydrangeas and a tiered fountain, beside a timber fence", width: 1600, height: 961, frame: "aspect-[1600/961]" },
     note: "growing → harvesting → cooking",
   },
   {
@@ -174,6 +178,7 @@ export const characterSpaces: CharacterSpace[] = [
     ],
     color: "#C47750",
     motif: "dune",
+    render: { src: "/images/spaces/dune.jpg", alt: "The Dune render, seen from above: a sand-floored room with rows of mats, a projected mountain landscape on the wall, wall speakers and textured wall discs", width: 1600, height: 791, frame: "aspect-[1600/791]" },
     note: "slow down, explore, regulate",
     influences: [
       {
