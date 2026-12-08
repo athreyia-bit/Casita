@@ -74,7 +74,7 @@ src/
     home/ case-studies/ concept/ planning/ renders/   page-specific pieces
     ui/               SmartImage, SectionHeading, Rich (placeholder text)
 public/
-  diagrams/           placeholder drawings (SVG); replace with your own
+  diagrams/           zoning, bubble and adjacency drawings (JPG, the student's own); plan/section placeholders (SVG)
   textures/           contour-line background
 scripts/
   generate-placeholders.mjs   regenerates the placeholder drawings
@@ -104,11 +104,18 @@ Search the project for `[` inside `src/content` to find every remaining gap.
 Every temporary photo is from Unsplash and marked `placeholder: true`. Once all of them are replaced, you can delete the `images.remotePatterns` entry in `next.config.ts`.
 
 ### Drawings (zoning, adjacency, plans)
+The *Zoning, bubbles and adjacency* viewer (section 4.1 on `/planning`) has three tabs: Functional Zoning, Bubble Diagram (ground and first floor shown together) and Adjacency Matrix. They use the student's own drawings in `public/diagrams/` (`functional-zoning.jpg`, `bubble-ground-floor.jpg`, `bubble-first-floor.jpg`, `adjacency-matrix.jpg`), listed in `diagramGroups` in `planning.ts` with their pixel sizes so each frame keeps the drawing's proportions. The Adjacency Matrix tab shows the interactive matrix (below) instead of the image. A group with `layout: "compare"` shows all its drawings stacked and labelled with their captions instead of one sheet at a time. To swap in a sharper scan, overwrite the file and update its width and height.
+
 Export your drawings as PNG, JPG or SVG. Either overwrite the files in `public/diagrams/` with the same names, or point the `diagram("…")` entries in `planning.ts`, `concept.ts` and `caseStudies.ts` at your new files. Drawings are shown with `object-contain`, so nothing gets cropped. In the lightbox they can be zoomed (+/−, double-click, drag to pan).
 
 ### Adjacency matrix
-The interactive matrix in *Zoning & Plans* is generated from `spaces` and `adjacencies` in `src/content/planning.ts`. Rename the spaces and set each pair's weight:
-`2` essential · `1` desirable · `0` neutral · `-1` keep apart.
+The *Adjacency Matrix* tab is an interactive copy of the student's matrix sheet (`public/diagrams/adjacency-matrix.jpg`), which stays the source of truth and opens full size from **View original sheet**. Its data is `adjacencyMatrix` in `src/content/planning.ts`. The data was read from the sheet cell by cell: 18 spaces (A–J ground floor, K–R first floor) and 57 non-neutral pairs (17 essential, 36 desirable, 4 keep apart), plus the legend, design notes and planning note word for word.
+
+- `rooms` lists the spaces in the sheet's row and column order.
+- `relations` lists every non-neutral pair, keyed by the two letters in sheet order (`"AB": "essential"`). Values are `essential`, `desirable` or `apart`. Any pair not listed is neutral.
+- If the sheet changes, update the image and these entries together.
+
+Visitors can hover over or tap a cell to read a relationship, hover a room to trace its row and column, or select a room (its name, its letter or its space-key entry) to see its floor and every essential, desirable and keep-apart relationship. The component is `src/components/planning/AdjacencyMatrix.tsx`, passed to the diagram viewer through its `panels` prop.
 
 ---
 

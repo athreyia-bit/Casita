@@ -21,10 +21,6 @@ const C = {
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Helvetica, Arial, sans-serif";
 
-// deterministic pseudo-random
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
 const text = (x, y, s, { size = 18, fill = C.ink, anchor = "middle", font = SANS, weight = 400, ls = 0, style = "" } = {}) =>
   `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" letter-spacing="${ls}" ${style}>${s}</text>`;
 
@@ -94,90 +90,6 @@ function zoning(file, title, variant = 0) {
   save(file, frame(title, file, body + legend));
 }
 
-// ── Bubble ───────────────────────────────────────────────────────
-function bubble(file) {
-  const nodes = [
-    [420, 330, 120, C.terracotta, "A"],
-    [720, 260, 90, C.terracotta, "B"],
-    [820, 520, 150, C.candle, "C"],
-    [520, 640, 100, C.candle, "D"],
-    [1100, 380, 110, C.candle, "E"],
-    [1180, 660, 95, C.sage, "F"],
-    [1340, 500, 70, C.sage, "G"],
-    [300, 820, 70, C.stone, "H"],
-  ];
-  const links = [[0, 1], [0, 2], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [3, 7], [0, 3], [4, 6]];
-  const body =
-    links.map(([a, b]) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke="${C.ink}" stroke-width="${a + b > 6 ? 2 : 5}" stroke-opacity=".5"/>`).join("") +
-    nodes
-      .map(
-        ([x, y, r, c, n]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="2.5"/>
-      ${text(x, y - 4, `SPACE ${n}`, { size: 18, weight: 700, ls: 2 })}${text(x, y + 22, "[name · area]", { size: 15, fill: C.stone, font: SERIF, style: 'font-style="italic"' })}`,
-      )
-      .join("");
-  save(file, frame("Bubble diagram", file, body));
-}
-
-// ── Adjacency matrix ─────────────────────────────────────────────
-function matrix(file) {
-  const n = 8;
-  const cell = 62;
-  const ox = 640;
-  const oy = 160;
-  const names = "ABCDEFGH".split("");
-  let body = names.map((s, i) => text(ox - 20, oy + i * cell + cell / 2 + 6, `[Space ${s}]`, { anchor: "end", size: 20, font: SERIF })).join("");
-  const sym = (w, x, y) =>
-    w === 2
-      ? `<circle cx="${x}" cy="${y}" r="14" fill="${C.terracotta}"/>`
-      : w === 1
-        ? `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${C.terracotta}" stroke-width="3"/>`
-        : w === -1
-          ? `<path d="M${x - 10} ${y - 10}L${x + 10} ${y + 10}M${x + 10} ${y - 10}L${x - 10} ${y + 10}" stroke="${C.ink}" stroke-width="3"/>`
-          : "";
-  for (let i = 0; i < n; i++)
-    for (let j = 0; j < n; j++) {
-      if (j <= i) continue;
-      const x = ox + (j - 1) * cell;
-      const y = oy + i * cell;
-      const w = [2, 1, 0, -1, 2, 0, 1][Math.floor(rnd() * 7)];
-      body += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="none" stroke="${C.ink}" stroke-opacity=".35"/>${sym(w, x + cell / 2, y + cell / 2)}`;
-    }
-  names.slice(1).forEach((s, j) => (body += text(ox + j * cell + cell / 2, oy - 18, s, { size: 18, weight: 700 })));
-  const legend = [
-    [2, "Essential"],
-    [1, "Desirable"],
-    [0, "Neutral"],
-    [-1, "Keep apart"],
-  ]
-    .map(([w, l], i) => `<rect x="${ox + i * 170}" y="${oy + n * cell + 40}" width="40" height="40" fill="none" stroke="${C.ink}" stroke-opacity=".35"/>${sym(w, ox + i * 170 + 20, oy + n * cell + 60)}${text(ox + i * 170 + 52, oy + n * cell + 66, l, { anchor: "start", size: 16 })}`)
-    .join("");
-  save(file, frame("Adjacency matrix", file, body + legend));
-}
-
-// ── Adjacency web ────────────────────────────────────────────────
-function web(file) {
-  const cx = 800;
-  const cy = 500;
-  const R = 330;
-  const pts = Array.from({ length: 8 }, (_, i) => {
-    const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
-    return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
-  });
-  const cols = [C.terracotta, C.terracotta, C.candle, C.candle, C.candle, C.sage, C.sage, C.stone];
-  let body = "";
-  for (let i = 0; i < 8; i++)
-    for (let j = i + 1; j < 8; j++) {
-      const r = rnd();
-      if (r < 0.45) continue;
-      body += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="${r > 0.8 ? C.terracotta : C.ink}" stroke-width="${r > 0.8 ? 5 : 1.5}" stroke-opacity="${r > 0.8 ? 0.8 : 0.4}" ${r < 0.55 ? 'stroke-dasharray="8 8"' : ""}/>`;
-    }
-  body += pts
-    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="58" fill="${C.paper}" stroke="${cols[i]}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="58" fill="${cols[i]}" fill-opacity=".25"/>${text(x, y + 7, `[${"ABCDEFGH"[i]}]`, { size: 22, font: SERIF })}`)
-    .join("");
-  body += `<circle cx="${cx}" cy="${cy}" r="90" fill="${C.candle}" fill-opacity=".2" stroke="${C.candle}" stroke-dasharray="4 6" stroke-width="2"/>${text(cx, cy + 6, "[Heart]", { size: 22, font: SERIF, style: 'font-style="italic"' })}`;
-  save(file, frame("Adjacency web", file, body));
-}
-
 // ── Plan helpers ─────────────────────────────────────────────────
 const rooms = [
   { x: 160, y: 140, w: 400, h: 300, n: "[Room 01]" },
@@ -220,43 +132,6 @@ function planBase(furnish = false, label = true) {
 }
 const dim = (x1, y, x2, label) =>
   `<g stroke="${C.ink}" stroke-opacity=".6"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y - 10}" x2="${x1}" y2="${y + 10}"/><line x1="${x2}" y1="${y - 10}" x2="${x2}" y2="${y + 10}"/></g>${text((x1 + x2) / 2, y - 10, label, { size: 14 })}`;
-
-function circulation(file) {
-  const path = (d, c, dash = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" ${dash} marker-end="url(#arr)"/>`;
-  const body =
-    planBase(false, false) +
-    path("M330 900 L330 650 L700 650 L860 560 L1010 330", C.terracotta) +
-    path("M860 560 L1310 540 L1310 300", C.terracotta, 'stroke-dasharray="2 12"') +
-    path("M1500 760 L1310 730 L1010 760 L700 760", C.stone, 'stroke-dasharray="16 10"') +
-    path("M330 650 L330 300 L700 300", C.sage) +
-    [[C.terracotta, "Family route"], [C.sage, "Children / play route"], [C.stone, "Staff & service"]]
-      .map(([c, l], i) => `<line x1="${170 + i * 260}" y1="880" x2="${220 + i * 260}" y2="880" stroke="${c}" stroke-width="6"/>${text(232 + i * 260, 886, l, { anchor: "start", size: 15 })}`)
-      .join("");
-  save(file, frame("Circulation diagram", file, body));
-}
-
-function relationships(file) {
-  const levels = [
-    { y: 220, n: "[Upper level]", items: ["[Space]", "[Space]", "[Space]"] },
-    { y: 470, n: "[Ground level]", items: ["[Space]", "[Heart]", "[Space]", "[Space]"] },
-    { y: 720, n: "[Garden]", items: ["[Outdoor]", "[Outdoor]"] },
-  ];
-  let body = "";
-  const pos = [];
-  levels.forEach((l) => {
-    body += `<line x1="140" y1="${l.y + 70}" x2="1460" y2="${l.y + 70}" stroke="${C.ink}" stroke-width="2"/>${text(150, l.y - 60, l.n, { anchor: "start", size: 14, weight: 700, ls: 3 })}`;
-    l.items.forEach((s, i) => {
-      const x = 300 + i * (1000 / Math.max(1, l.items.length - 1 || 1));
-      const heart = s === "[Heart]";
-      pos.push([x, l.y]);
-      body += `<rect x="${x - 110}" y="${l.y - 50}" width="220" height="100" rx="${heart ? 50 : 4}" fill="${heart ? C.candle : C.sage}" fill-opacity=".25" stroke="${heart ? C.candle : C.ink}" stroke-width="2"/>${text(x, l.y + 7, s, { size: 20, font: SERIF, style: 'font-style="italic"' })}`;
-    });
-  });
-  const vis = [[0, 4], [1, 4], [2, 4], [4, 7], [3, 7], [5, 8]];
-  body += vis.map(([a, b]) => `<line x1="${pos[a][0]}" y1="${pos[a][1] + 50}" x2="${pos[b][0]}" y2="${pos[b][1] - 50}" stroke="${C.terracotta}" stroke-width="2.5" stroke-dasharray="8 8"/>`).join("");
-  body += `<line x1="170" y1="900" x2="230" y2="900" stroke="${C.terracotta}" stroke-width="2.5" stroke-dasharray="8 8"/>${text(242, 906, "Visual connection", { anchor: "start", size: 15 })}`;
-  save(file, frame("Spatial relationships", file, body));
-}
 
 function conceptual(file) {
   const blobs = [
@@ -398,13 +273,8 @@ function contours() {
   writeFileSync(p, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 936" width="900" height="936">${lines.join("")}</svg>`);
 }
 
-zoning("zoning.svg", "Functional zoning — ground");
-zoning("zoning-upper.svg", "Functional zoning — upper", 1);
-bubble("bubble.svg");
-matrix("adjacency-matrix.svg");
-web("adjacency-web.svg");
-circulation("circulation.svg");
-relationships("spatial-relationships.svg");
+// Zoning, bubble diagrams and the adjacency matrix are the student's own
+// drawings (public/diagrams/*.jpg), so they are no longer generated here.
 conceptual("conceptual-layout.svg");
 floor("floor-plan-ground.svg", "Ground floor plan", 0);
 floor("floor-plan-first.svg", "First floor plan", 1);

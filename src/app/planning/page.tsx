@@ -6,7 +6,7 @@ import { NextChapter } from "@/components/sections/NextChapter";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { photos } from "@/content/media";
-import { adjacencies, diagramGroups, planningIntro, plans, spaces, zoneColors } from "@/content/planning";
+import { adjacencyMatrix, diagramGroups, planningIntro, plans } from "@/content/planning";
 
 export const metadata: Metadata = { title: "IV · The Blueprint — Zoning, Adjacency & Plans" };
 
@@ -51,27 +51,17 @@ export default function PlanningPage() {
           intro="Choose a diagram type to view it large. Click a drawing to open it full-screen and zoom in to read the detail."
         />
         <div className="mt-14 md:mt-20">
-          <DiagramViewer groups={diagramGroups} idPrefix="diagrams" />
-        </div>
-      </section>
-
-      <section className="bg-ivory py-20 md:py-28">
-        <div className="container-x">
-          <SectionHeading
-            number="4.2"
-            eyebrow="Adjacency matrix — interactive"
-            title="Which rooms need each other."
-            intro="[Explain the adjacency logic.] This matrix is generated from data, so renaming a space or changing a relationship updates it instantly."
+          <DiagramViewer
+            groups={diagramGroups}
+            idPrefix="diagrams"
+            panels={{ adjacency: <AdjacencyMatrix data={adjacencyMatrix} /> }}
           />
-          <div className="mt-14 md:mt-20">
-            <AdjacencyMatrix spaces={spaces} adjacencies={adjacencies} zoneColors={zoneColors} />
-          </div>
         </div>
       </section>
 
       <section className="container-x py-20 md:py-28">
         <SectionHeading
-          number="4.3"
+          number="4.2"
           eyebrow="Layouts & plans"
           title="From diagram to drawing."
           intro="Conceptual layouts, floor plans, furniture layouts and detailed plans. Every sheet opens full-screen."

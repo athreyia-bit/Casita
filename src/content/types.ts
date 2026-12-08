@@ -119,11 +119,37 @@ export type DiagramGroup = {
   title: string;
   description: string;
   items: Media[];
+  /**
+   * "sheets" (default): one drawing at a time, with thumbnails to switch.
+   * "compare": every drawing shown together, stacked and labelled with its
+   * caption (e.g. ground floor above first floor).
+   */
+  layout?: "sheets" | "compare";
 };
 
-export type Space = { id: string; name: string; zone: string };
-/** 2 = essential/direct, 1 = desirable/nearby, 0 = neutral, -1 = separate */
-export type Adjacency = { a: string; b: string; weight: 2 | 1 | 0 | -1 };
+/** One space in the adjacency matrix, keyed by its letter on the sheet. */
+export type MatrixRoom = { code: string; name: string; floor: "GF" | "FF" };
+/** The four relationship types used on the sheet. */
+export type MatrixRelation = "essential" | "desirable" | "neutral" | "apart";
+
+/** The adjacency matrix exactly as drawn on the student's sheet. */
+export type AdjacencyMatrixData = {
+  /** Floors in sheet order, with the letter range each one covers. */
+  floors: { id: "GF" | "FF"; label: string; range: string }[];
+  /** Rooms in the sheet's row and column order (A, B, C …). */
+  rooms: MatrixRoom[];
+  /**
+   * Every non-neutral pair, keyed by the two letters in sheet order
+   * ("AB", not "BA"). Any pair not listed is neutral.
+   */
+  relations: Record<string, Exclude<MatrixRelation, "neutral">>;
+  /** Legend wording, word for word from the sheet. */
+  legend: Record<MatrixRelation, string>;
+  /** Design notes, word for word from the sheet. */
+  notes: string[];
+  /** Planning note printed along the foot of the sheet. */
+  footnote: string;
+};
 
 export type Render = Media & {
   category: string;

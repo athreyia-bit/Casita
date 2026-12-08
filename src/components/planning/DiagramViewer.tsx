@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Expand } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { DiagramGroup } from "@/content/types";
 import { useLightbox } from "@/components/gallery/Lightbox";
 import { Rich } from "@/components/ui/Rich";
@@ -13,14 +13,30 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /**
  * Large, readable drawing viewer. Tabs switch between diagram types;
  * thumbnails switch sheets within a type; clicking the sheet opens it in
- * the lightbox with zoom (+/−, double-click, drag to pan).
+ * the lightbox with zoom (+/−, double-click, drag to pan). Groups with
+ * layout "compare" show all their drawings together, stacked and labelled.
+ * Each frame takes the drawing's own proportions when its size is known.
+ * A group with an entry in `panels` shows that content full width instead
+ * (e.g. the interactive adjacency matrix); its drawings stay one click away
+ * through "View original sheet".
  */
-export function DiagramViewer({ groups, idPrefix }: { groups: DiagramGroup[]; idPrefix: string }) {
+export function DiagramViewer({
+  groups,
+  idPrefix,
+  panels = {},
+}: {
+  groups: DiagramGroup[];
+  idPrefix: string;
+  panels?: Partial<Record<string, ReactNode>>;
+}) {
   const [g, setG] = useState(0);
   const [sheet, setSheet] = useState(0);
   const { open } = useLightbox();
   const group = groups[g];
   const item = group.items[sheet] ?? group.items[0];
+  const compare = group.layout === "compare";
+  const custom = panels[group.id];
+  const ratio = (m: { width?: number; height?: number }) => `${m.width ?? 16} / ${m.height ?? 11}`;
 
   return (
     <div>
@@ -47,11 +63,75 @@ export function DiagramViewer({ groups, idPrefix }: { groups: DiagramGroup[]; id
         </div>
       </div>
 
-      <div id={`${idPrefix}-panel`} role="tabpanel" aria-labelledby={`${idPrefix}-tab-${group.id}`} className="mt-8 grid gap-8 lg:grid-cols-12">
+      <div id={`${idPrefix}-panel`} role="tabpanel" aria-labelledby={`${idPrefix}-tab-${group.id}`} className="mt-8">
+        {custom ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={group.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, ease }}
+            >
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div className="max-w-2xl">
+                  <p className="eyebrow text-burgundy">Drawing {String(g + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 text-3xl md:text-4xl">{group.title}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-earth/80">
+                    <Rich text={group.description} />
+                  </p>
+                </div>
+                {group.items.length > 0 && (
+                  <button
+                    onClick={() => open(group.items, 0)}
+                    className="flex shrink-0 items-center gap-2 self-start rounded-full bg-ink px-4 py-2 text-xs text-paper transition hover:bg-burgundy md:self-auto"
+                  >
+                    <Expand size={13} /> View original sheet
+                  </button>
+                )}
+              </div>
+              <div className="mt-8">{custom}</div>
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+      <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-9">
+          {compare ? (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={group.id}
+                className="space-y-6 md:space-y-8"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease }}
+              >
+                {group.items.map((it, i) => (
+                  <figure key={it.src}>
+                    <button
+                      onClick={() => open(group.items, i)}
+                      style={{ aspectRatio: ratio(it) }}
+                      className="group relative block w-full cursor-zoom-in overflow-hidden border border-ink/10 bg-paper"
+                      aria-label={`Enlarge drawing: ${it.alt}`}
+                    >
+                      <Image src={it.src} alt={it.alt} fill sizes="(min-width:1024px) 70vw, 100vw" unoptimized={it.src.endsWith(".svg")} className="object-contain" />
+                      <span className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-[11px] text-paper opacity-90 transition group-hover:bg-burgundy md:right-4 md:top-4 md:px-4 md:py-2 md:text-xs">
+                        <Expand size={13} /> Enlarge
+                      </span>
+                    </button>
+                    <figcaption className="mt-3 flex items-baseline gap-3">
+                      <span className="font-serif text-sm italic text-burgundy/80">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="eyebrow text-ink">{it.caption ?? it.alt}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          ) : (
           <button
             onClick={() => open(group.items, sheet)}
-            className="group relative block aspect-[16/11] w-full cursor-zoom-in overflow-hidden border border-ink/10 bg-paper"
+            style={{ aspectRatio: ratio(item) }}
+            className="group relative block w-full cursor-zoom-in overflow-hidden border border-ink/10 bg-paper"
             aria-label={`Enlarge drawing: ${item.alt}`}
           >
             <AnimatePresence mode="wait">
@@ -70,6 +150,7 @@ export function DiagramViewer({ groups, idPrefix }: { groups: DiagramGroup[]; id
               <Expand size={13} /> Enlarge
             </span>
           </button>
+          )}
         </div>
         <div className="flex flex-col lg:col-span-3">
           <AnimatePresence mode="wait">
@@ -81,7 +162,7 @@ export function DiagramViewer({ groups, idPrefix }: { groups: DiagramGroup[]; id
               </p>
             </motion.div>
           </AnimatePresence>
-          {group.items.length > 1 && (
+          {!compare && group.items.length > 1 && (
             <div className="mt-8">
               <p className="eyebrow mb-3 text-earth/45">Sheets</p>
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
@@ -99,10 +180,14 @@ export function DiagramViewer({ groups, idPrefix }: { groups: DiagramGroup[]; id
               </div>
             </div>
           )}
-          <p className="mt-auto pt-8 font-serif text-sm italic text-earth/60">
-            <Rich text={item.caption ?? item.alt} />
-          </p>
+          {!compare && (
+            <p className="mt-auto pt-8 font-serif text-sm italic text-earth/60">
+              <Rich text={item.caption ?? item.alt} />
+            </p>
+          )}
         </div>
+      </div>
+        )}
       </div>
     </div>
   );
