@@ -9,21 +9,21 @@ Update this file whenever an image arrives.
 
 ---
 
-## 1. Encanto imagery: 12 pending, 0 supplied
+## 1. Encanto imagery: collage complete, 6 portraits pending
 
 Add each file to `public/images/encanto/` and set the slot's `image` in `src/content/encanto.ts`, for example:
 `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`.
 Each portrait must go on the matching character.
 
-### Homepage collage: *A house full of stories* (`encantoIntro.stills`)
-| Slot | Status |
+### Homepage collage: *A house full of stories* (`encantoIntro.stills`): complete
+| Frame | Status |
 |---|---|
-| Film still: the Madrigal Casita, exterior | Pending |
-| Film still: the family's doors | Pending |
-| Film still: the courtyard & greenery | Pending |
-| Film still: the living house & moving tiles | Pending |
-| Film still: the family together | Pending |
-| Film still: rebuilding Casita | Pending |
+| The Madrigal Casita, exterior | ✅ Supplied: `public/images/encanto/casita-exterior.jpg` |
+| The family's doors | ✅ Supplied: `arched-door.jpg` (note: carries an "HSD BACKDROPS" watermark) |
+| The courtyard & greenery | ✅ Supplied: `courtyard.jpg` |
+| The living house & moving tiles | ✅ Supplied: `tiled-courtyard.jpg` |
+| The family together | Frame removed (no photo supplied) |
+| Rebuilding Casita | Frame removed (no photo supplied) |
 
 ### Character portraits (`characters[].portrait`)
 | Slot | Status |
@@ -93,4 +93,4 @@ All are empty labelled slots ("to be added"); no images are shown in their place
 | Site-visit sketch: spatial planning | ⏳ Pending |
 | Site-visit sketch: circulation | ⏳ Pending |
 
-**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · 7 Amaha slots pending · 12 Encanto images pending (+6 extra on `/concept`).
+**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · 7 Amaha slots pending · 6 Encanto portraits pending (+6 extra on `/concept`); collage complete (4 photos, 2 frames removed).

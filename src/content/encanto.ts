@@ -48,14 +48,28 @@ export const encantoIntro = {
   ],
   foundation:
     "This became the foundation of my project: creating a space where families can reconnect, understand one another and heal together.",
-  /** The film stills for the collage, in order of size on the page */
+  /** The designer's own images for the collage (public/images/encanto/), in order of size on the page */
   stills: [
-    { slot: "Film still — the Madrigal Casita, exterior", note: "the Casita" },
-    { slot: "Film still — the family's doors", note: "a door for every member" },
-    { slot: "Film still — the courtyard & greenery", note: "the courtyard" },
-    { slot: "Film still — the living house & moving tiles", note: "a house that is alive" },
-    { slot: "Film still — the family together", note: "the Madrigals, together" },
-    { slot: "Film still — rebuilding Casita", note: "rebuilding, together" },
+    {
+      slot: "Film still — the Madrigal Casita, exterior",
+      note: "the Casita",
+      image: { src: "/images/encanto/casita-exterior.jpg", alt: "The Madrigal Casita in Encanto: a tiled, balconied house covered in bougainvillea, with a tower, palms and misty green hills behind", width: 1600, height: 796 },
+    },
+    {
+      slot: "Film still — the family's doors",
+      note: "a door for every member",
+      image: { src: "/images/encanto/arched-door.jpg", alt: "A painted arched teal doorway framed by pink bougainvillea, with stone steps and terracotta brick walls", width: 800, height: 600 },
+    },
+    {
+      slot: "Film still — the courtyard & greenery",
+      note: "the courtyard",
+      image: { src: "/images/encanto/courtyard.jpg", alt: "The Casita's inner courtyard in Encanto: timber balconies with hanging plants under tiled roofs, and the ivy-covered tower above", width: 736, height: 414 },
+    },
+    {
+      slot: "Film still — the living house & moving tiles",
+      note: "a house that is alive",
+      image: { src: "/images/encanto/tiled-courtyard.jpg", alt: "Mirabel dancing on the circular tiled floor of the Casita courtyard in Encanto, under a colonnade of arches", width: 736, height: 401 },
+    },
   ] satisfies FilmStill[],
 };
 

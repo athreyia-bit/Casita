@@ -58,7 +58,7 @@ export function EncantoStory() {
 
   const heartRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heartProgress } = useScroll({ target: heartRef, offset: ["start end", "end start"] });
-  const [house, doors, courtyard, tiles, family, rebuilding] = encantoIntro.stills;
+  const [house, doors, courtyard, tiles] = encantoIntro.stills;
   const doorProgress = useTransform(heartProgress, [0.2, 0.5], [0, 1]);
 
   const firstLines = encantoIntro.body.slice(0, -1);
@@ -78,7 +78,7 @@ export function EncantoStory() {
             </Reveal>
           </div>
 
-          {/* the film — six stills, taped into the scrapbook */}
+          {/* the film — four stills, taped into the scrapbook */}
           <div data-cursor="flower" className="relative mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:mt-20 lg:block lg:h-[760px]">
             <DottedPath
               d="M80 140 C 300 40 520 260 640 180 S 900 300 860 600"
@@ -86,29 +86,23 @@ export function EncantoStory() {
               className="absolute inset-0 hidden h-full w-full text-burgundy/45 lg:block"
               duration={3}
             />
-            <Piece progress={openingProgress} speed={0.4} className="relative col-span-2 lg:absolute lg:left-0 lg:top-0 lg:w-[46%]">
-              <StillPrint still={house} aspect="aspect-[4/3]" rotate={-1.5} sizes="(min-width: 1024px) 46vw, 100vw" tint="#C47750" />
+            <Piece progress={openingProgress} speed={0.4} className="relative col-span-2 lg:absolute lg:left-0 lg:top-0 lg:w-[50%]">
+              <StillPrint still={house} aspect="aspect-[2/1]" rotate={-1.5} sizes="(min-width: 1024px) 50vw, 100vw" tint="#C47750" />
               <Botanical kind="bougainvillea" seed={5} className="absolute -left-10 -top-12 w-32" />
             </Piece>
-            <Piece progress={openingProgress} speed={-0.3} className="col-span-1 lg:absolute lg:left-[50%] lg:top-[1%] lg:w-[24%]">
-              <StillPrint still={doors} rotate={2.5} tape="right" sizes="(min-width: 1024px) 24vw, 50vw" tint="#722F3E" />
+            <Piece progress={openingProgress} speed={-0.3} className="col-span-1 lg:absolute lg:right-[2%] lg:top-[2%] lg:w-[30%]">
+              <StillPrint still={doors} aspect="aspect-[4/3]" rotate={2.5} tape="right" sizes="(min-width: 1024px) 30vw, 50vw" tint="#722F3E" />
             </Piece>
-            <Piece progress={openingProgress} speed={0.5} className="col-span-1 lg:absolute lg:right-0 lg:top-[9%] lg:w-[21%]">
-              <StillPrint still={courtyard} aspect="aspect-square" rotate={-3} sizes="(min-width: 1024px) 21vw, 50vw" tint="#68734B" />
+            <Piece progress={openingProgress} speed={0.5} className="col-span-1 lg:absolute lg:bottom-0 lg:left-[6%] lg:w-[38%]">
+              <StillPrint still={courtyard} aspect="aspect-[16/9]" rotate={-3} sizes="(min-width: 1024px) 38vw, 50vw" tint="#68734B" />
             </Piece>
-            <Piece progress={openingProgress} speed={-0.4} className="col-span-2 lg:absolute lg:left-[48%] lg:top-[53%] lg:w-[29%]">
-              <StillPrint still={tiles} aspect="aspect-[4/3]" rotate={-2} sizes="(min-width: 1024px) 29vw, 100vw" tint="#B5843C" />
-            </Piece>
-            <Piece progress={openingProgress} speed={0.3} className="col-span-1 lg:absolute lg:bottom-0 lg:left-[5%] lg:w-[31%]">
-              <StillPrint still={family} aspect="aspect-[16/10]" rotate={1.8} tape="right" sizes="(min-width: 1024px) 31vw, 50vw" tint="#722F3E" />
-            </Piece>
-            <Piece progress={openingProgress} speed={-0.2} className="relative col-span-1 lg:absolute lg:bottom-0 lg:right-[1%] lg:w-[19%]">
-              <StillPrint still={rebuilding} rotate={3} sizes="(min-width: 1024px) 19vw, 50vw" tint="#C47750" />
+            <Piece progress={openingProgress} speed={-0.4} className="relative col-span-2 lg:absolute lg:right-0 lg:top-[54%] lg:w-[40%]">
+              <StillPrint still={tiles} aspect="aspect-[16/9]" rotate={-2} tape="right" sizes="(min-width: 1024px) 40vw, 100vw" tint="#B5843C" />
               <Botanical kind="fern" seed={7} flip className="absolute -bottom-6 -right-8 w-24 opacity-80" />
             </Piece>
-            <Butterfly className="left-[44%] top-[2%] hidden lg:block" color="#c47750" drift="b" delay={1} />
-            <Butterfly className="left-[38%] top-[86%] hidden lg:block" color="#d9a441" drift="a" size={20} delay={2} />
-            <Annotation arrow="up-left" arrowPosition="before" className="absolute left-[37%] top-[62%] hidden w-[12%] lg:flex" rotate={-4} delay={0.4}>
+            <Butterfly className="left-[54%] top-[4%] hidden lg:block" color="#c47750" drift="b" delay={1} />
+            <Butterfly className="left-[50%] top-[90%] hidden lg:block" color="#d9a441" drift="a" size={20} delay={2} />
+            <Annotation arrow="up-left" arrowPosition="before" className="absolute left-[46%] top-[62%] hidden w-[12%] lg:flex" rotate={-4} delay={0.4}>
               where the story was found
             </Annotation>
           </div>
