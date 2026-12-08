@@ -16,8 +16,13 @@ export type Media = {
   /** Intrinsic size; used for aspect ratio when known */
   width?: number;
   height?: number;
-  /** Marks temporary stock imagery so it can be found and swapped */
+  /** Marks a slot whose image has not been supplied yet (an empty, labelled stand-in) */
   placeholder?: boolean;
+  /**
+   * The image is the designer's own, but only as a low-resolution crop of
+   * the A3 sheet: the original photograph or drawing is still to come.
+   */
+  pendingOriginal?: boolean;
 };
 
 export type NavItem = {

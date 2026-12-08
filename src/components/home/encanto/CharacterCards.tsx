@@ -3,7 +3,6 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
-import { Botanical } from "@/components/illustration/Botanical";
 import { SmartImage } from "@/components/ui/SmartImage";
 import type { Character } from "@/content/encanto";
 import { StandIn } from "./StillPrint";
@@ -51,9 +50,7 @@ export function CharacterCards({ list }: { list: Character[] }) {
                         imgClassName="transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <StandIn slot={c.portrait.slot} tint={c.color}>
-                        <PortraitArt name={c.name} color={c.color} seed={i} />
-                      </StandIn>
+                      <StandIn slot={c.portrait.slot} tint={c.color} />
                     )}
 
                     {/* the note that slides up over the portrait */}
@@ -92,19 +89,5 @@ export function CharacterCards({ list }: { list: Character[] }) {
         );
       })}
     </ul>
-  );
-}
-
-/** Stand-in until a portrait is added: an arched window in the character's colour. */
-function PortraitArt({ name, color, seed }: { name: string; color: string; seed: number }) {
-  return (
-    <span className="relative mb-[12%] block w-[58%]">
-      <span className="arch relative block aspect-[3/4] border-[6px] shadow-[0_18px_30px_-22px_rgba(43,27,24,0.6)]" style={{ borderColor: color, backgroundColor: `${color}26` }}>
-        <span className="absolute inset-0 flex items-center justify-center font-serif text-[clamp(3rem,7vw,5rem)] italic leading-none" style={{ color }}>
-          {name.charAt(0)}
-        </span>
-      </span>
-      <Botanical kind={seed % 2 ? "sprig" : "bougainvillea"} seed={seed + 2} flip={seed % 2 === 0} className="absolute -right-8 -top-6 w-20" />
-    </span>
   );
 }

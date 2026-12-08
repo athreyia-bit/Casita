@@ -100,7 +100,7 @@ function SpaceStory({ space: s, flip }: { space: CharacterSpace; flip: boolean }
 
           {first && (
             <motion.div style={{ y: lift }} className={`absolute top-[6%] z-10 w-[40%] max-w-[210px] sm:w-[32%] ${flip ? "-left-1 lg:-left-6" : "-right-1 lg:-right-6"}`}>
-              <StillPrint still={first} rotate={flip ? -5 : 5} tape={flip ? "right" : "left"} tint={s.color} sizes="220px" art={<StillArt motif={s.motif} color={s.color} />} />
+              <StillPrint still={first} rotate={flip ? -5 : 5} tape={flip ? "right" : "left"} tint={s.color} sizes="220px" />
             </motion.div>
           )}
           {second && (
@@ -173,7 +173,7 @@ function SpaceStory({ space: s, flip }: { space: CharacterSpace; flip: boolean }
                 >
                   <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-2" aria-hidden />
                   <div className="mx-auto w-[62%] max-w-[200px]">
-                    <StillPrint still={f.still} aspect="aspect-[4/5]" rotate={[-3, 2, -2][i]} tape={false} tint={f.color} sizes="200px" art={<InitialArch name={f.character} color={f.color} />} />
+                    <StillPrint still={f.still} aspect="aspect-[4/5]" rotate={[-3, 2, -2][i]} tape={false} tint={f.color} sizes="200px" />
                   </div>
                   <div className="mt-7 flex items-center gap-4">
                     <InfluenceMark idea={f.idea} color={f.color} />
@@ -192,29 +192,5 @@ function SpaceStory({ space: s, flip }: { space: CharacterSpace; flip: boolean }
         </div>
       )}
     </article>
-  );
-}
-
-/** Stand-in art for the first film still of each space. */
-function StillArt({ motif, color }: { motif: CharacterSpace["motif"]; color: string }) {
-  if (motif === "highlands") {
-    return (
-      <svg viewBox="0 0 100 80" className="mb-0 w-full" aria-hidden>
-        <path d="M0 80 L0 50 L22 28 L40 44 L60 20 L82 40 L100 30 V80Z" fill={color} opacity="0.55" />
-        <path d="M0 80 L0 62 L30 48 L55 60 L80 50 L100 58 V80Z" fill={color} opacity="0.85" />
-      </svg>
-    );
-  }
-  const name = { nest: "Abuela", hearth: "Julieta", valley: "Isabela", dune: "" }[motif];
-  return name ? <InitialArch name={name} color={color} /> : null;
-}
-
-function InitialArch({ name, color }: { name: string; color: string }) {
-  return (
-    <span className="mb-[12%] block w-[56%]">
-      <span className="arch flex aspect-[3/4] items-center justify-center border-[5px] font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] italic leading-none" style={{ borderColor: color, color, backgroundColor: `${color}22` }}>
-        {name.charAt(0)}
-      </span>
-    </span>
   );
 }

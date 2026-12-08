@@ -19,6 +19,16 @@ const img = (dir: string, file: string, width: number, height: number, alt: stri
   height,
 });
 
+/**
+ * Still a crop of the A3 sheet because the original has not been supplied.
+ * Shown as it is (it is the designer's own work); replace the file with the
+ * original at the same path and drop `sheetCrop` for `img` once it arrives.
+ */
+const sheetCrop = (dir: string, file: string, width: number, height: number, alt: string, caption?: string): Media => ({
+  ...img(dir, file, width, height, alt, caption),
+  pendingOriginal: true,
+});
+
 /** A slot waiting for the designer's own site-visit material */
 const toAdd = (file: string, alt: string, caption: string, width = 1200, height = 1200): Media => ({
   ...img("amaha", file, width, height, alt, caption),
@@ -60,7 +70,7 @@ export const caseStudies: CaseStudy[] = [
       analysis: "Plan, elevations & typologies",
       documentation: "Images & documentation",
     },
-    cover: img(M, "aerial-rendering.jpg", 985, 480, "Aerial rendering of Maggie's Manchester: the timber-framed glasshouse and gardens", "Aerial rendering of the centre and its gardens (Fig. 7)"),
+    cover: sheetCrop(M, "aerial-rendering.jpg", 985, 480, "Aerial rendering of Maggie's Manchester: the timber-framed glasshouse and gardens", "Aerial rendering of the centre and its gardens (Fig. 7)"),
     intro:
       "Maggie's Manchester is a supportive space for people and families affected by cancer, offering a calming retreat from the clinical environment of The Christie Hospital.",
     background:
@@ -91,13 +101,13 @@ export const caseStudies: CaseStudy[] = [
       img(M, "interior-5-1.jpg", 359, 502, "Dining table inside the glasshouse among plants", "Glasshouse (Fig. 5.1)"),
       img(M, "interior-5-2.jpg", 357, 500, "Timber roof structure over the mezzanine", "Timber roof and mezzanine (Fig. 5.2)"),
       img(M, "interior-5-4.jpg", 357, 531, "Visitors seated at tables in the main space", "Interior (Fig. 5.4)"),
-      img(M, "hero-glasshouse-a.jpg", 215, 180, "The glasshouse roof seen from above among the gardens", "Glasshouse and gardens"),
-      img(M, "hero-glasshouse-b.jpg", 235, 180, "The pointed timber-and-glass greenhouse", "The 'cockpit' greenhouse"),
-      img(M, "garden-path.jpg", 190, 170, "Garden path through planting", "Garden"),
+      sheetCrop(M, "hero-glasshouse-a.jpg", 215, 180, "The glasshouse roof seen from above among the gardens", "Glasshouse and gardens"),
+      sheetCrop(M, "hero-glasshouse-b.jpg", 235, 180, "The pointed timber-and-glass greenhouse", "The 'cockpit' greenhouse"),
+      sheetCrop(M, "garden-path.jpg", 190, 170, "Garden path through planting", "Garden"),
     ],
     diagrams: [
       img(M, "ground-floor-plan.jpg", 1492, 383, "Ground-floor plan of Maggie's Manchester with eight numbered spaces", "Ground-floor plan (Fig. 1)"),
-      img(M, "typology-chart.jpg", 472, 228, "Chart of building typologies in the project by area", "Building typologies in the project (Fig. 6)"),
+      sheetCrop(M, "typology-chart.jpg", 472, 228, "Chart of building typologies in the project by area", "Building typologies in the project (Fig. 6)"),
       img(M, "south-elevation.jpg", 1475, 232, "South elevation", "South elevation (Fig. 2.1)"),
       img(M, "west-elevation.jpg", 1463, 253, "West elevation", "West elevation (Fig. 2.2)"),
       img(M, "sketch-4-1.jpg", 721, 362, "Process sketch: zoning of the plan and gardens", "Process sketch (Fig. 4.1)"),
@@ -135,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
       observations: "Key inferences",
       documentation: "Images & documentation",
     },
-    cover: img(C, "rendering.jpg", 1090, 215, "Watercolour rendering of Compos Mentis with its courtyard and trees", "Rendering (Fig. 1)"),
+    cover: sheetCrop(C, "rendering.jpg", 1090, 215, "Watercolour rendering of Compos Mentis with its courtyard and trees", "Rendering (Fig. 1)"),
     intro:
       "Compos Mentis is a psychiatric care facility designed to move away from the traditional institutional character of mental healthcare.",
     background:
@@ -162,7 +172,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     gallery: [
       img(C, "courtyard.jpg", 400, 549, "Brick courtyard wall with planting and steel-framed glazing", "Courtyard"),
-      img(C, "site-map.jpg", 400, 278, "Site context map of Compos Mentis off Sabri Nagar Road", "Site context (Fig. 4)"),
+      sheetCrop(C, "site-map.jpg", 400, 278, "Site context map of Compos Mentis off Sabri Nagar Road", "Site context (Fig. 4)"),
       img(C, "interior-8-4.jpg", 808, 435, "Brick and steel interior opening onto a planted courtyard", "Brick, steel and glass around a courtyard"),
       img(C, "interior-8-1.jpg", 833, 499, "Waiting area with a brick wall, books and patterned steel windows", "Interior"),
       img(C, "interior-8-2.jpg", 805, 495, "Corridor along an open-to-sky courtyard", "Corridor and courtyard"),
@@ -172,13 +182,13 @@ export const caseStudies: CaseStudy[] = [
       img(C, "ground-floor-plan.jpg", 705, 578, "Ground-floor plan of Compos Mentis with legend", "Ground-floor plan (Fig. 2.1)"),
       img(C, "first-floor-plan.jpg", 789, 549, "First-floor plan of Compos Mentis with legend", "First-floor plan (Fig. 2.2)"),
       img(C, "bubble-ground.jpg", 617, 537, "Bubble diagram and circulation, ground floor", "Bubble diagram + circulation — ground floor (Fig. 3.1)"),
-      img(C, "bubble-first.jpg", 235, 195, "Bubble diagram and circulation, first floor", "Bubble diagram + circulation — first floor (Fig. 3.2)"),
-      img(C, "typology-chart.jpg", 540, 253, "Chart of building typologies in the project by area, total 239 square metres", "Building typologies in the project"),
-      img(C, "materials.jpg", 520, 113, "Material samples: bricks, stone, cement, steel and glass", "Materials (Fig. 5.1–5.5)"),
-      img(C, "axonometric.jpg", 435, 460, "Axonometric drawings showing the courtyards, cut-outs and the sloping site", "Axonometric (Fig. 6)"),
-      img(C, "section-1.jpg", 243, 210, "Section sketch 1 through the waiting area, courtyard and kitchen", "Section sketch 1 (Fig. 7.1)"),
-      img(C, "section-2.jpg", 333, 168, "Section sketch 2 across the site", "Section sketch 2 (Fig. 7.2)"),
-      img(C, "sketch-7-3.jpg", 165, 185, "Sketch of light and air through the building", "Sketch (Fig. 7.3)"),
+      sheetCrop(C, "bubble-first.jpg", 235, 195, "Bubble diagram and circulation, first floor", "Bubble diagram + circulation — first floor (Fig. 3.2)"),
+      sheetCrop(C, "typology-chart.jpg", 540, 253, "Chart of building typologies in the project by area, total 239 square metres", "Building typologies in the project"),
+      sheetCrop(C, "materials.jpg", 520, 113, "Material samples: bricks, stone, cement, steel and glass", "Materials (Fig. 5.1–5.5)"),
+      sheetCrop(C, "axonometric.jpg", 435, 460, "Axonometric drawings showing the courtyards, cut-outs and the sloping site", "Axonometric (Fig. 6)"),
+      sheetCrop(C, "section-1.jpg", 243, 210, "Section sketch 1 through the waiting area, courtyard and kitchen", "Section sketch 1 (Fig. 7.1)"),
+      sheetCrop(C, "section-2.jpg", 333, 168, "Section sketch 2 across the site", "Section sketch 2 (Fig. 7.2)"),
+      sheetCrop(C, "sketch-7-3.jpg", 165, 185, "Sketch of light and air through the building", "Sketch (Fig. 7.3)"),
     ],
     sheet: img(C, "a3-sheet.jpg", 2000, 1412, "Literature Study 2 — Compos Mentis: the full A3 presentation sheet", "Literature Study 2 — Compos Mentis, full A3 presentation sheet"),
   },

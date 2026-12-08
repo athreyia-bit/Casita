@@ -1,0 +1,96 @@
+# Image assets: supplied vs pending
+
+Images that are still pending are **never** filled with stock photos, AI images or invented project photographs.
+
+- **Empty slots** show a plain, dashed frame marked **"Original image pending"** with the name of what belongs there.
+- **Case-study images not yet supplied as originals** still show the crop from the designer's own A3 sheet. In `src/content/caseStudies.ts` they are flagged with `sheetCrop(...)` / `pendingOriginal: true`.
+
+Update this file whenever an image arrives.
+
+---
+
+## 1. Encanto imagery: 12 pending, 0 supplied
+
+Add each file to `public/images/encanto/` and set the slot's `image` in `src/content/encanto.ts`, for example:
+`image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`.
+Each portrait must go on the matching character.
+
+### Homepage collage: *A house full of stories* (`encantoIntro.stills`)
+| Slot | Status |
+|---|---|
+| Film still: the Madrigal Casita, exterior | Pending |
+| Film still: the family's doors | Pending |
+| Film still: the courtyard & greenery | Pending |
+| Film still: the living house & moving tiles | Pending |
+| Film still: the family together | Pending |
+| Film still: rebuilding Casita | Pending |
+
+### Character portraits (`characters[].portrait`)
+| Slot | Status |
+|---|---|
+| Portrait: Abuela Alma | Pending |
+| Portrait: Bruno | Pending |
+| Portrait: Luisa | Pending |
+| Portrait: Isabela | Pending |
+| Portrait: Dolores | Pending |
+| Portrait: Julieta | Pending |
+
+The portraits also appear on `/concept` (*The spaces*), so they fill in there automatically.
+
+### Also on `/concept`, beyond the 12 (`src/content/concept.ts`, the spaces' `stills`)
+| Slot | Status |
+|---|---|
+| Film still: the mountains around the Madrigal home | Pending |
+| Reference: Colombian mountain landscape | Pending |
+| Film still: Abuela with the family | Pending |
+| Film still: Julieta cooking in the kitchen | Pending |
+| Film still: Isabela's flowers | Pending |
+| Reference: sand & tactile textures | Pending |
+
+---
+
+## 2. Case studies
+
+To replace an image, overwrite the file at the same path with the original. Then, in `caseStudies.ts`:
+- update its `width`/`height`;
+- change `sheetCrop(` back to `img(` (literature studies), or `toAdd(` to `img(` (Amaha).
+
+### Literature Study 1: Maggie's Manchester (`public/images/case-studies/maggies/`)
+| File | Status |
+|---|---|
+| context-map.jpg, ground-floor-plan.jpg, south-elevation.jpg, west-elevation.jpg | ✅ Original supplied |
+| interior-5-1.jpg … interior-5-4.jpg | ✅ Original supplied |
+| sketch-4-1.jpg … sketch-4-4.jpg | ✅ Original supplied |
+| a3-sheet.jpg | ✅ Designer's sheet |
+| aerial-rendering.jpg (cover, Fig. 7) | ⏳ Pending: showing the sheet crop |
+| hero-glasshouse-a.jpg | ⏳ Pending: showing the sheet crop |
+| hero-glasshouse-b.jpg | ⏳ Pending: showing the sheet crop |
+| garden-path.jpg | ⏳ Pending: showing the sheet crop |
+| typology-chart.jpg (Fig. 6) | ⏳ Pending: showing the sheet crop |
+
+### Literature Study 2: Compos Mentis (`public/images/case-studies/compos-mentis/`)
+| File | Status |
+|---|---|
+| bubble-ground.jpg, courtyard.jpg, ground-floor-plan.jpg, first-floor-plan.jpg | ✅ Original supplied |
+| interior-8-1.jpg … interior-8-4.jpg | ✅ Original supplied |
+| a3-sheet.jpg | ✅ Designer's sheet |
+| rendering.jpg (cover, Fig. 1) | ⏳ Pending: showing the sheet crop |
+| site-map.jpg (Fig. 4) | ⏳ Pending: showing the sheet crop |
+| bubble-first.jpg (Fig. 3.2) | ⏳ Pending: showing the sheet crop |
+| typology-chart.jpg | ⏳ Pending: showing the sheet crop |
+| materials.jpg (Fig. 5.1–5.5) | ⏳ Pending: showing the sheet crop |
+| axonometric.jpg (Fig. 6) | ⏳ Pending: showing the sheet crop |
+| section-1.jpg (Fig. 7.1) | ⏳ Pending: showing the sheet crop |
+| section-2.jpg (Fig. 7.2) | ⏳ Pending: showing the sheet crop |
+| sketch-7-3.jpg (Fig. 7.3) | ⏳ Pending: showing the sheet crop |
+
+### Live Case Study: Amaha Mental Health Hospital (`public/images/case-studies/amaha/`)
+All are empty labelled slots ("to be added"); no images are shown in their place. Save each original as a `.jpg` in this folder, then point its `toAdd(...)` entry at it and switch it to `img(...)`.
+| Slot | Status |
+|---|---|
+| Cover: site-visit photograph | ⏳ Pending |
+| Site-visit photographs 01–04 | ⏳ Pending |
+| Site-visit sketch: spatial planning | ⏳ Pending |
+| Site-visit sketch: circulation | ⏳ Pending |
+
+**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · 7 Amaha slots pending · 12 Encanto images pending (+6 extra on `/concept`).
