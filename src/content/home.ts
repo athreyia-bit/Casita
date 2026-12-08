@@ -225,7 +225,8 @@ export const userAnalysis = {
 /** "Enter CASITA": the approach to the building and the 3D model placeholder */
 export const enterCasita = {
   title: "Enter CASITA",
-  intro: "Walk up the path, through the arched door, and into the house. The full 3D model lives in Chapter V.",
+  intro:
+    "Walk through the arch and into a home designed around connection, creativity and family. Explore the spaces, discover their relationships and experience Casita in three dimensions.",
   modelTitle: "SketchUp model",
   modelNote: "[Interactive SketchUp / 3D model — to be added. Replace this panel with the model embed or a walkthrough video.]",
 };
