@@ -81,7 +81,11 @@ export const characters: Character[] = [
     represents: "Generational pressure, responsibility and the desire to hold a family together.",
     inspired: "Her influence inspired The Nest, a space for family discussions, reflection and understanding.",
     color: "#722F3E",
-    portrait: { slot: "Portrait — Abuela Alma", note: "Abuela Alma" },
+    portrait: {
+      slot: "Portrait — Abuela Alma",
+      note: "Abuela Alma",
+      image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal in Encanto, in a long magenta dress embroidered with butterflies, holding a lit candle", width: 736, height: 1177, position: "object-top" },
+    },
   },
   {
     id: "bruno",
@@ -90,7 +94,11 @@ export const characters: Character[] = [
     represents: "Isolation, misunderstanding and the emotional burden of being perceived differently.",
     inspired: "His association with sand and visions inspired the tactile sand experience within The Dune.",
     color: "#68734B",
-    portrait: { slot: "Portrait — Bruno", note: "Bruno" },
+    portrait: {
+      slot: "Portrait — Bruno",
+      note: "Bruno",
+      image: { src: "/images/encanto/bruno.jpg", alt: "Bruno Madrigal in Encanto, in a green woven poncho, holding a rat in his hand", width: 182, height: 472, position: "object-top" },
+    },
   },
   {
     id: "luisa",
@@ -99,7 +107,11 @@ export const characters: Character[] = [
     represents: "The expectation to carry everyone's responsibilities while hiding personal exhaustion.",
     inspired: "Her story inspired the physical and emotional release aspects of The Dune.",
     color: "#C47750",
-    portrait: { slot: "Portrait — Luisa", note: "Luisa" },
+    portrait: {
+      slot: "Portrait — Luisa",
+      note: "Luisa",
+      image: { src: "/images/encanto/luisa.jpg", alt: "Luisa Madrigal in Encanto, in a white blouse and blue skirt, flexing her arm", width: 159, height: 317, position: "object-top" },
+    },
   },
   {
     id: "isabela",
@@ -108,7 +120,11 @@ export const characters: Character[] = [
     represents: "The burden of always appearing perfect and meeting expectations.",
     inspired: "Her story inspired Blooming Valley, where families can nurture plants and embrace growth without the pressure of perfection.",
     color: "#C98A7A",
-    portrait: { slot: "Portrait — Isabela", note: "Isabela" },
+    portrait: {
+      slot: "Portrait — Isabela",
+      note: "Isabela",
+      image: { src: "/images/encanto/isabela.jpg", alt: "Isabela Madrigal in Encanto, dancing in a lilac dress embroidered with flowers", width: 237, height: 421, position: "object-top" },
+    },
   },
   {
     id: "dolores",
@@ -117,7 +133,11 @@ export const characters: Character[] = [
     represents: "Emotional sensitivity and the experience of constantly absorbing the worries and conversations around her.",
     inspired: "Her gift inspired the sound-based sensory experience within The Dune.",
     color: "#8F9773",
-    portrait: { slot: "Portrait — Dolores", note: "Dolores" },
+    portrait: {
+      slot: "Portrait — Dolores",
+      note: "Dolores",
+      image: { src: "/images/encanto/dolores.jpg", alt: "Dolores Madrigal in Encanto, in a red skirt with a red bow in her hair, a hand raised to her ear", width: 250, height: 417, position: "object-top" },
+    },
   },
   {
     id: "julieta",
@@ -126,7 +146,11 @@ export const characters: Character[] = [
     represents: "Nurturing, comfort and the healing power of food.",
     inspired: "Her story inspired The Hearth, where families can cook and share meals together.",
     color: "#B5843C",
-    portrait: { slot: "Portrait — Julieta", note: "Julieta" },
+    portrait: {
+      slot: "Portrait — Julieta",
+      note: "Julieta",
+      image: { src: "/images/encanto/julieta.jpg", alt: "Julieta Madrigal from Encanto in a teal apron with herbs in its pockets, grinding herbs with a mortar and pestle", width: 554, height: 1600, position: "object-top" },
+    },
   },
 ];
 

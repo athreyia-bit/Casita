@@ -66,16 +66,6 @@ export const nav: NavItem[] = [
     cover: photos.stair,
     doorImage: photos.doorBlueprint,
   },
-  {
-    href: "/renders",
-    label: "Step Inside",
-    subtitle: "3D Model & Renderings",
-    numeral: "V",
-    number: "05",
-    blurb: "The finished interiors, room by room.",
-    cover: photos.livingWarm,
-    doorImage: photos.doorInside,
-  },
 ];
 
 export const visibleNav = nav.filter((n) => !n.hidden);

@@ -11,7 +11,7 @@ import { Botanical } from "@/components/illustration/Botanical";
  */
 export function ChapterDoors() {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
       {visibleNav.map((c, i) => (
         <Reveal key={c.href} delay={i * 0.08} className={`relative ${i % 2 ? "lg:mt-20" : ""}`}>
           <Link href={c.anchor ?? c.href} className="group block" data-cursor="open" aria-label={`Chapter ${c.numeral}: ${c.label} — ${c.subtitle}`}>
@@ -20,7 +20,7 @@ export function ChapterDoors() {
               <div className="arch relative aspect-[3/5] overflow-hidden bg-earth" style={{ perspective: "900px" }}>
                 <SmartImage
                   media={c.doorImage ?? c.cover}
-                  sizes="(min-width: 1024px) 18vw, 45vw"
+                  sizes="(min-width: 1024px) 22vw, 45vw"
                   className="absolute inset-0"
                   imgClassName="scale-105 group-hover:scale-100"
                 />

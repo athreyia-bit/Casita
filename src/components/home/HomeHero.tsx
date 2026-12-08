@@ -74,7 +74,7 @@ export function HomeHero() {
           transition={{ duration: 1, delay: 0.3 }}
         >
           <span className="eyebrow text-earth/60">{hero.kicker}</span>
-          <span className="eyebrow text-burgundy">A storybook in five chapters</span>
+          <span className="eyebrow text-burgundy">A storybook in four chapters</span>
         </motion.div>
 
         {/* Display wordmark, sitting behind the house */}

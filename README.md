@@ -1,16 +1,17 @@
 # CASITA — Digital Portfolio
 
-The website for **CASITA**, a psychology-based family retreat and workshop centre. It's an interior design thesis whose concept draws on the Casita in Disney's *Encanto*. The site is an interactive Colombian architectural storybook in five chapters:
+The website for **CASITA**, a psychology-based family retreat and workshop centre. It's an interior design thesis whose concept draws on the Casita in Disney's *Encanto*. The site is an interactive Colombian architectural storybook in four chapters:
 
 | Chapter | Route | Contains |
 |---|---|---|
-| I · The Foundation | `/` | the story behind CASITA (the problem), research journal (incl. user analysis), The Inspiration (Encanto + the Family Madrigal clip), Enter CASITA |
+| I · The Foundation | `/` | the story behind CASITA (the problem), research journal (incl. user analysis), The Inspiration (Encanto + the Family Madrigal clip) |
 | II · The Discovery | `/case-studies` | literature + live case studies |
 | III · The Soul of Casita | `/concept` | concept evolution, five character-inspired spaces, design narrative, moodboard, colour palette, material board, furniture & lighting |
 | IV · The Blueprint | `/planning` | zoning, bubble diagrams, adjacency and floor plans |
-| V · Step Inside | `/renders` | 3D model (to come) and renderings |
 
 Chapter names, numerals and subtitles live in `nav` in `src/content/site.ts`.
+
+**Chapter V (Step Inside, `/renders`) has been removed for now**, along with the homepage *Enter CASITA* section and its 3D-model placeholder, because the 3D model is not being added yet. The render components (`src/components/renders/`, `src/content/renders.ts`) and the lighting library (`src/components/lighting/`, `src/content/lighting.ts`) are kept in the repo, unused, so the chapter can come back: restore `src/app/renders/` from git history and add the nav item back.
 
 Built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide**.
 
@@ -139,18 +140,18 @@ All text and data is in `src/content/concept.ts`. The photos are listed once in 
 `problemIdentification` (three barriers plus the design opportunity) and `research` (four methods and the research scope: 2 literature sources, 2 precedent studies, 1 live case study; surveys and interviews not conducted) in `src/content/home.ts`.
 
 ### Pending images
-Which images have been supplied and which are still pending (Encanto stills and portraits, case-study originals, Amaha site-visit material) is tracked in **`PENDING_ASSETS.md`**. Update it whenever an image arrives.
+Which images have been supplied and which are still pending (Encanto portraits and case-study originals) is tracked in **`PENDING_ASSETS.md`**. Update it whenever an image arrives.
 
 ### The Inspiration (Encanto)
 The homepage's *Inspiration* section (`#inspiration`, components in `src/components/home/encanto/`) has five parts: *A house full of stories* (six film-still slots + the designer's text), the six characters (Abuela Alma, Bruno, Luisa, Isabela, Dolores, Julieta), *A family, in all its colours* (the film clip), *The Casita* and *From Encanto to CASITA*. All its text is in `src/content/encanto.ts`.
 
 - **Characters:** each portrait card reveals, on hover, focus or tap, what the character represents and the Casita space it inspired (`represents`, `inspired`). These are the designer's interpretations, and a note under the cards says so. On phones the cards scroll sideways.
-- **Film stills:** the *A house full of stories* collage has four frames, all filled with the designer's own images in `public/images/encanto/` (Casita exterior, the family's doors, the courtyard, the living house & tiles); frames with no image were removed rather than left empty. The six character portraits are still pending. Until its `image` is set, each slot shows a plain dashed frame marked "Original image pending" (no illustration or substitute picture). To add one, put the file in `public/images/encanto/` and set the slot's `image`, e.g. `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`. Portraits are cropped to a 3:4 to 4:5 frame, so a portrait-orientation still works best. Stills open in the lightbox once set.
+- **Film stills:** the *A house full of stories* collage has four frames, all filled with the designer's own images in `public/images/encanto/` (Casita exterior, the family's doors, the courtyard, the living house & tiles); frames with no image were removed rather than left empty. The six character portraits (*One family, different burdens*) are the designer's own images in `public/images/encanto/` (abuela, bruno, luisa, isabela, dolores, julieta). They are full-length figures cropped into the 3:4 / 4:5 frame from the top (`position: "object-top"` on the image), so each face stays in view; the same portraits fill the matching slots on `/concept`. A slot without an `image` shows a plain dashed "Original image pending" frame.
 - **Film clip:** `FamilyClip.tsx` embeds the official "The Family Madrigal" video (DisneyMusicVEVO, `familyClip.videoId`) with YouTube's own player (youtube-nocookie). It only loads as the section nears the viewport, never autoplays, and plays 00:00–01:17 only: the player's `end` setting stops it at 77 s, and a check every 250 ms also catches seeking past 01:17 and cues the clip back to the start. Nothing is downloaded or re-hosted.
 
 ## Ceiling & lighting library
 
-A 3D library of ceilings and light fittings for the Casita scheme, built with three.js (`three`, `@react-three/fiber`, `@react-three/drei`). It is shown at **`/renders/lighting`**, which is not linked from the navigation and is marked `noindex` until the fittings are placed in the real model.
+A 3D library of ceilings and light fittings for the Casita scheme, built with three.js (`three`, `@react-three/fiber`, `@react-three/drei`). Its test page (`/renders/lighting`) was removed with Chapter V; the components are kept for when the model arrives.
 
 - **Not the building.** The page shows the pieces in a neutral 18 × 8 m test bay with a garden strip. Nothing in it is Casita's plan, rooms or dimensions. Once the SketchUp model is exported as GLB (`public/models/casita-full.glb`, `casita-ground-floor.glb`, `casita-first-floor.glb`, with rooms named and ceilings on their own tag), the same components are placed into its rooms. Walls, openings, furniture and room sizes stay exactly as modelled.
 - **Ceilings** (`src/components/lighting/ceilings.tsx`): `BeamCeiling` (lime plaster between timber beams), `RafterCeiling` (pitched rafters), `CoveCeiling` + `coveRuns()` (plaster with a recessed perimeter cove), `TerracottaCoffers` (timber coffers with terracotta tiles), `PergolaRafters` (open garden pergola). Each takes `width`, `depth`, `height` and `position` in metres, so it can be sized to a room.
@@ -166,7 +167,7 @@ All the illustration is hand-built SVG and CSS in `src/components/illustration/`
 
 | Component | What it is | Use it for |
 |---|---|---|
-| `CasitaHouse` | The illustrated Colombian colonial house: tile roof, timber balcony, shutters that open, bell-tower, bougainvillea, palms, banana leaves, and doors that swing open in 3D. Layers drift with the pointer. | Props: `open` (doors), `doorProgress` (drive the doors from scroll), `onDoorClick`, `pointer` (parallax), `butterflies`, `foreground`, `animateIn`. Used in the hero, *Enter CASITA* and the footer. |
+| `CasitaHouse` | The illustrated Colombian colonial house: tile roof, timber balcony, shutters that open, bell-tower, bougainvillea, palms, banana leaves, and doors that swing open in 3D. Layers drift with the pointer. | Props: `open` (doors), `doorProgress` (drive the doors from scroll), `onDoorClick`, `pointer` (parallax), `butterflies`, `foreground`, `animateIn`. Used in the hero and the footer. |
 | `WindowFrame` | A timber window around any image, with shutters that open on scroll and optional bougainvillea. | Wrap photos: `<WindowFrame shape="arch" flowers="right">…</WindowFrame>` |
 | `Botanical` | Bougainvillea branch, banana leaf, fern or sprig. | Corner decorations (`kind`, `flip`, `sway`). |
 | `Annotation` | A handwritten (Caveat) margin note with an arrow that draws itself on scroll. | `<Annotation arrow="down-left">note</Annotation>` |
@@ -185,9 +186,8 @@ Colours inside the illustrations use the brand palette. The house's colours are 
 
 | To add… | Do this |
 |---|---|
-| A 4th case study | Copy an object in `caseStudies.ts` and give it a new `slug`. The index, detail page and prev/next links update automatically. Set `kind`, `label`, and optionally `headings` (section names), `facts` (hero fact file), `sheet` (full A3 sheet at the end) and `sources`. Drawings cropped from the A3 sheets live in `public/images/case-studies/<study>/`; the Amaha photo slots are placeholders in `public/images/case-studies/amaha/` — replace those files (or the `toAdd(...)` entries) with site-visit photos. |
-| The 3D / SketchUp model | Replace the dashed placeholder panel in `src/components/home/EnterCasita.tsx` (text in `enterCasita` in `home.ts`), and add the viewer to `/renders`. |
-| More renders | Add objects to `renders` in `renders.ts`. New `category` values appear as filters automatically. |
+| A 4th case study | Copy an object in `caseStudies.ts` and give it a new `slug`. The index, detail page and prev/next links update automatically. Set `kind`, `label`, and optionally `headings` (section names), `facts` (hero fact file), `sheet` (full A3 sheet at the end) and `sources`. Drawings cropped from the A3 sheets live in `public/images/case-studies/<study>/`; the Amaha page uses the designer's own photographs in `public/images/case-studies/amaha/` via `amaha(...)`, each with a `frame` (its own aspect ratio) so it is not cropped to the template's default shape. A study with no drawings sets `diagrams: []` and that grid is not shown. |
+| The 3D model / renders (Chapter V) | Restore `src/app/renders/` (and, if wanted, `src/components/home/EnterCasita.tsx`) from git history, add the Step Inside item back to `nav` in `site.ts`, then add the viewer. Renders go in `renders` in `renders.ts`. |
 | Moodboard images | Add to `moodboard` in `concept.ts` (`size`: sm / md / tall / wide / lg; `tags` drive the filters). |
 | Materials | Add to `materials` in `concept.ts`. |
 | More drawings | Add a `Media` item to a group's `items` (more sheets) or a new group to `diagramGroups` (a new tab). |

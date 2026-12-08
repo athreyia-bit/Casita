@@ -6,11 +6,11 @@ import type { CaseStudy, Media } from "./types";
  * sheets, and one live case study. The drawings and photographs in
  * /public/images/case-studies/<study>/ are cropped directly from those
  * sheets (Fig. numbers below match the sheets); a3-sheet.jpg is the
- * whole sheet. The live study's images are placeholders until the
- * site-visit photographs are added.
+ * whole sheet. The live study uses the designer's own photographs of
+ * Amaha, each framed at its own proportions (`frame`).
  */
 
-/** An image cut from an A3 sheet (or a site-visit placeholder) */
+/** An image cut from an A3 sheet, or one of the designer's photographs */
 const img = (dir: string, file: string, width: number, height: number, alt: string, caption?: string): Media => ({
   src: `/images/case-studies/${dir}/${file}`,
   alt,
@@ -29,10 +29,10 @@ const sheetCrop = (dir: string, file: string, width: number, height: number, alt
   pendingOriginal: true,
 });
 
-/** A slot waiting for the designer's own site-visit material */
-const toAdd = (file: string, alt: string, caption: string, width = 1200, height = 1200): Media => ({
+/** One of the designer's photographs of Amaha, framed at its own proportions */
+const amaha = (file: string, width: number, height: number, frame: string, alt: string, caption: string): Media => ({
   ...img("amaha", file, width, height, alt, caption),
-  placeholder: true,
+  frame,
 });
 
 const M = "maggies";
@@ -225,7 +225,7 @@ export const caseStudies: CaseStudy[] = [
       takeaways: "Key design inferences",
       documentation: "Site-visit documentation",
     },
-    cover: toAdd("cover-placeholder.svg", "Placeholder for a site-visit photograph of Amaha Mental Health Hospital", "[Site-visit photograph — to be added]", 1600, 1000),
+    cover: amaha("corridor.jpg", 1024, 683, "aspect-[3/2]", "A corridor at Amaha Mental Health Hospital lined with timber doors and glazed panels, with planters and low shelving", "A corridor of timber doors, glazed panels and planters"),
     intro:
       "Amaha Mental Health Hospital is a purpose-built, 27-bed super-speciality inpatient hospital for people facing acute mental health distress, opened by Amaha in Thanisandra, Bengaluru, in 2025.",
     background:
@@ -254,15 +254,12 @@ export const caseStudies: CaseStudy[] = [
       "Psychological safety and privacy can be designed for — CASITA aims to provide them in a home-like, non-clinical setting.",
     ],
     gallery: [
-      toAdd("photo-01.svg", "Placeholder for site-visit photograph 01", "[Site-visit photograph 01 — to be added]"),
-      toAdd("photo-02.svg", "Placeholder for site-visit photograph 02", "[Site-visit photograph 02 — to be added]"),
-      toAdd("photo-03.svg", "Placeholder for site-visit photograph 03", "[Site-visit photograph 03 — to be added]"),
-      toAdd("photo-04.svg", "Placeholder for site-visit photograph 04", "[Site-visit photograph 04 — to be added]"),
+      amaha("reception.jpg", 367, 232, "aspect-[367/232]", "The reception at Amaha Mental Health Hospital, with the Amaha logo on the wall behind the desk, plants and a sofa", "The reception"),
+      amaha("shared-room.jpg", 680, 510, "aspect-[4/3]", "A room at Amaha Mental Health Hospital with two beds, green curtains and timber furniture, as a staff member arranges the cushions", "A shared room with two beds"),
+      amaha("sitting-room.jpg", 547, 365, "aspect-[3/2]", "A sitting room at Amaha Mental Health Hospital with armchairs, a sofa, a round timber table, a rug and a pendant lamp", "A sitting room with armchairs, a sofa and a low table"),
+      amaha("consultation-room.jpg", 516, 387, "aspect-[4/3]", "A room at Amaha Mental Health Hospital with a table and chairs and a whiteboard, opening into a smaller room with a desk", "A room with a table, chairs and a whiteboard"),
     ],
-    diagrams: [
-      toAdd("sketch-planning.svg", "Placeholder for a site-visit sketch of the spatial planning", "[Site-visit sketch — spatial planning]", 1600, 1100),
-      toAdd("sketch-circulation.svg", "Placeholder for a site-visit sketch of the circulation", "[Site-visit sketch — circulation]", 1600, 1100),
-    ],
+    diagrams: [],
     sources: [
       { label: "Amaha — Mental Health Hospital, Bangalore", href: "https://www.amahahealth.com/mental-health-hospital-bangalore/" },
       { label: "Amaha — Amaha Mental Health Hospital (services)", href: "https://www.amahahealth.com/services/amaha-mental-health-hospital/" },

@@ -9,7 +9,7 @@ Update this file whenever an image arrives.
 
 ---
 
-## 1. Encanto imagery: collage complete, 6 portraits pending
+## 1. Encanto imagery: collage and portraits complete
 
 Add each file to `public/images/encanto/` and set the slot's `image` in `src/content/encanto.ts`, for example:
 `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`.
@@ -25,19 +25,19 @@ Each portrait must go on the matching character.
 | The family together | Frame removed (no photo supplied) |
 | Rebuilding Casita | Frame removed (no photo supplied) |
 
-### Character portraits (`characters[].portrait`)
+### Character portraits (`characters[].portrait`): complete
 | Slot | Status |
 |---|---|
-| Portrait: Abuela Alma | Pending |
-| Portrait: Bruno | Pending |
-| Portrait: Luisa | Pending |
-| Portrait: Isabela | Pending |
-| Portrait: Dolores | Pending |
-| Portrait: Julieta | Pending |
+| Portrait: Abuela Alma | ✅ `abuela.jpg` (note: the file has a "STANDINGSTILLS.COM" banner along the bottom, cropped out of view by the frame) |
+| Portrait: Bruno | ✅ `bruno.jpg` |
+| Portrait: Luisa | ✅ `luisa.jpg` (small: 159 × 317 px) |
+| Portrait: Isabela | ✅ `isabela.jpg` |
+| Portrait: Dolores | ✅ `dolores.jpg` |
+| Portrait: Julieta | ✅ `julieta.jpg` |
 
-The portraits also appear on `/concept` (*The spaces*), so they fill in there automatically.
+The portraits also appear on `/concept` (*The spaces*), and fill in there automatically.
 
-### Also on `/concept`, beyond the 12 (`src/content/concept.ts`, the spaces' `stills`)
+### Also on `/concept` (`src/content/concept.ts`, the spaces' `stills`)
 | Slot | Status |
 |---|---|
 | Film still: the mountains around the Madrigal home | Pending |
@@ -53,7 +53,7 @@ The portraits also appear on `/concept` (*The spaces*), so they fill in there au
 
 To replace an image, overwrite the file at the same path with the original. Then, in `caseStudies.ts`:
 - update its `width`/`height`;
-- change `sheetCrop(` back to `img(` (literature studies), or `toAdd(` to `img(` (Amaha).
+- change `sheetCrop(` back to `img(`.
 
 ### Literature Study 1: Maggie's Manchester (`public/images/case-studies/maggies/`)
 | File | Status |
@@ -84,13 +84,15 @@ To replace an image, overwrite the file at the same path with the original. Then
 | section-2.jpg (Fig. 7.2) | ⏳ Pending: showing the sheet crop |
 | sketch-7-3.jpg (Fig. 7.3) | ⏳ Pending: showing the sheet crop |
 
-### Live Case Study: Amaha Mental Health Hospital (`public/images/case-studies/amaha/`)
-All are empty labelled slots ("to be added"); no images are shown in their place. Save each original as a `.jpg` in this folder, then point its `toAdd(...)` entry at it and switch it to `img(...)`.
-| Slot | Status |
+### Live Case Study: Amaha Mental Health Hospital (`public/images/case-studies/amaha/`): complete
+All five supplied photographs are placed; frames with no photograph were removed rather than left empty.
+| Frame | Photograph |
 |---|---|
-| Cover: site-visit photograph | ⏳ Pending |
-| Site-visit photographs 01–04 | ⏳ Pending |
-| Site-visit sketch: spatial planning | ⏳ Pending |
-| Site-visit sketch: circulation | ⏳ Pending |
+| Cover (hero + large documentation tile) | ✅ `corridor.jpg` |
+| Fig. 01, Project introduction | ✅ `reception.jpg` |
+| Fig. 02, Site & context | ✅ `shared-room.jpg` |
+| Fig. 03, Therapeutic environment (arch) | ✅ `sitting-room.jpg` (note: carries a faint watermark) |
+| Documentation grid | ✅ `consultation-room.jpg` (plus the four above) |
+| Site-visit sketches: spatial planning, circulation | Frames removed (no sketches supplied) |
 
-**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · 7 Amaha slots pending · 6 Encanto portraits pending (+6 extra on `/concept`); collage complete (4 photos, 2 frames removed).
+**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · Amaha complete (5 photos, 2 sketch frames removed) · Encanto collage + 6 portraits complete · 6 `/concept` film stills pending.

@@ -131,13 +131,13 @@ async function CaseStudyContent({ params }: { params: PageProps<"/case-studies/[
           <Block id="introduction" n={1} title={heading("introduction")}>
             <div className="grid gap-10 md:grid-cols-9">
               <p className="font-serif text-2xl leading-snug md:col-span-5 md:text-3xl">{p(cs.intro)}</p>
-              <Figure media={cs.gallery[0]} group={all} index={1} aspect="aspect-[4/5]" className="md:col-span-4" sizes="30vw" label="Fig. 01" />
+              <Figure media={cs.gallery[0]} group={all} index={1} aspect={cs.gallery[0].frame ?? "aspect-[4/5]"} className="md:col-span-4" sizes="30vw" label="Fig. 01" />
             </div>
           </Block>
 
           <Block id="background" n={2} title={heading("background")}>
             <p className="max-w-2xl leading-relaxed text-earth/85">{p(cs.background)}</p>
-            <Figure media={cs.gallery[1] ?? cs.cover} group={all} index={2} aspect="aspect-[16/9]" className="mt-10" sizes="70vw" label="Fig. 02" from="left" />
+            <Figure media={cs.gallery[1] ?? cs.cover} group={all} index={2} aspect={(cs.gallery[1] ?? cs.cover).frame ?? "aspect-[16/9]"} className="mt-10" sizes="70vw" label="Fig. 02" from="left" />
           </Block>
 
           <Block id="objectives" n={3} title={heading("objectives")}>
@@ -153,18 +153,20 @@ async function CaseStudyContent({ params }: { params: PageProps<"/case-studies/[
 
           <Block id="existing" n={4} title={heading("existing")}>
             <div className="grid gap-10 md:grid-cols-9">
-              <Figure media={cs.gallery[2] ?? cs.cover} group={all} index={3} aspect="aspect-[3/4]" shape="arch" className="md:col-span-4" sizes="30vw" label="Fig. 03" />
+              <Figure media={cs.gallery[2] ?? cs.cover} group={all} index={3} aspect={(cs.gallery[2] ?? cs.cover).frame ?? "aspect-[3/4]"} shape="arch" className="md:col-span-4" sizes="30vw" label="Fig. 03" />
               <p className="leading-relaxed text-earth/85 md:col-span-5 md:self-end">{p(cs.existingConditions)}</p>
             </div>
           </Block>
 
           <Block id="analysis" n={5} title={heading("analysis")}>
             <p className="max-w-2xl leading-relaxed text-earth/85">{p(cs.spatialAnalysis)}</p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {cs.diagrams.map((d, k) => (
-                <Figure key={k} media={d} group={cs.diagrams} index={k} aspect="aspect-[16/11]" fit="contain" sizes="40vw" label={`Dwg. 0${k + 1}`} />
-              ))}
-            </div>
+            {cs.diagrams.length > 0 && (
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
+                {cs.diagrams.map((d, k) => (
+                  <Figure key={k} media={d} group={cs.diagrams} index={k} aspect="aspect-[16/11]" fit="contain" sizes="40vw" label={`Dwg. 0${k + 1}`} />
+                ))}
+              </div>
+            )}
           </Block>
 
           <Block id="observations" n={6} title={heading("observations")}>
@@ -188,7 +190,7 @@ async function CaseStudyContent({ params }: { params: PageProps<"/case-studies/[
           <Block id="documentation" n={8} title={heading("documentation")}>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {all.map((m, k) => (
-                <Figure key={k} media={m} group={all} index={k} aspect={k === 0 ? "aspect-[4/5]" : "aspect-square"} className={k === 0 ? "col-span-2 row-span-2" : ""} sizes="25vw" caption={false} />
+                <Figure key={k} media={m} group={all} index={k} aspect={k === 0 && !m.frame ? "aspect-[4/5]" : "aspect-square"} className={k === 0 ? "col-span-2 row-span-2" : ""} sizes="25vw" caption={false} />
               ))}
             </div>
             {cs.sheet && (

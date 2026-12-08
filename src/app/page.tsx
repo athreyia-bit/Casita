@@ -1,7 +1,6 @@
 import { ChapterDoors } from "@/components/home/ChapterDoors";
 import { HomeHero } from "@/components/home/HomeHero";
 import { EncantoStory } from "@/components/home/encanto/EncantoStory";
-import { EnterCasita } from "@/components/home/EnterCasita";
 import { FamilyJournal } from "@/components/home/FamilyJournal";
 import { StoryBehind } from "@/components/home/StoryBehind";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
@@ -111,10 +110,7 @@ export default function HomePage() {
       {/* The inspiration — Encanto as the foundation of CASITA (six movements) */}
       <EncantoStory />
 
-      {/* Enter CASITA — the approach and the model placeholder */}
-      <EnterCasita />
-
-      {/* Explore the project — five chapters, five doors */}
+      {/* Explore the project — four chapters, four doors */}
       <section id="explore" className="contours py-24 md:py-36">
         <div className="container-x">
           <div className="mb-16 grid gap-6 md:mb-24 md:grid-cols-12">

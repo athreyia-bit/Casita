@@ -23,6 +23,13 @@ export type Media = {
    * the A3 sheet: the original photograph or drawing is still to come.
    */
   pendingOriginal?: boolean;
+  /**
+   * Optional Tailwind aspect class for the frame this image sits in, used
+   * where a page lets an image keep its own proportions (e.g. "aspect-[3/2]").
+   */
+  frame?: string;
+  /** Optional Tailwind object-position class for a cropped image (e.g. "object-top" to keep a face in frame) */
+  position?: string;
 };
 
 export type NavItem = {

@@ -50,7 +50,7 @@ export function SmartImage({ media, sizes = "100vw", className = "absolute inset
           onError={() => setFailed(true)}
           className={`transition-[opacity,transform,filter] duration-[1200ms] ease-[var(--ease-casita)] ${
             fit === "contain" ? "object-contain" : "object-cover"
-          } ${loaded ? "opacity-100" : "opacity-0"} ${imgClassName}`}
+          } ${loaded ? "opacity-100" : "opacity-0"} ${media.position ?? ""} ${imgClassName}`}
         />
       )}
     </div>
