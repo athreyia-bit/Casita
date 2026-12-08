@@ -4,7 +4,7 @@ The website for **CASITA**, a psychology-based family retreat and workshop centr
 
 | Chapter | Route | Contains |
 |---|---|---|
-| I · The Foundation | `/` | the story behind CASITA (problem ↔ solution), research journal, inspiration, Enter CASITA |
+| I · The Foundation | `/` | the story behind CASITA (problem ↔ solution), research journal, The Inspiration (Encanto), Enter CASITA |
 | II · The Discovery | `/case-studies` | literature + live case studies |
 | III · The Soul of Casita | `/concept` | concept, moodboard, material board |
 | IV · The Blueprint | `/planning` | zoning, adjacency, plans and sections |
@@ -59,6 +59,7 @@ src/
     site.ts           project + student details (name, SRN, semester, subject) + navigation
     media.ts          every image, by role (swap placeholders for real files here)
     home.ts           hero, problem, solution, philosophy, research, users, insights
+    encanto.ts        The Inspiration: Encanto story, six characters, film-still slots
     caseStudies.ts    Literature Study 1 (Maggie's Manchester), Literature Study 2 (Compos Mentis), Live Case Study (Amaha)
     concept.ts        Encanto parallels, narrative, moodboard, palette, materials
     planning.ts       diagram groups, adjacency matrix data, plan sets
@@ -117,6 +118,13 @@ The *Adjacency Matrix* tab is an interactive copy of the student's matrix sheet 
 
 Visitors can hover over or tap a cell to read a relationship, hover a room to trace its row and column, or select a room (its name, its letter or its space-key entry) to see its floor and every essential, desirable and keep-apart relationship. The component is `src/components/planning/AdjacencyMatrix.tsx`, passed to the diagram viewer through its `panels` prop.
 
+### The Inspiration (Encanto)
+The homepage's *Inspiration* section (`#inspiration`, components in `src/components/home/encanto/`) tells the concept in six parts: *A house full of stories*, the six characters (Abuela, Bruno, Luisa, Isabela, Dolores, Julieta), *A family under one roof, but not together*, *The Casita*, *From Encanto to CASITA*, and *Every room holds a story*. All its text is in `src/content/encanto.ts`.
+
+- **Characters:** each portrait card reveals that character's burden and what it represents when hovered, focused or tapped. On phones the cards scroll sideways. Each character's accent colour (`color`) also colours its door in the roof and room-door illustrations.
+- **Film stills:** there are 13 image slots (3 in the opening collage, 6 character portraits, 1 family still, 3 Casita stills). Each slot shows a labelled illustrated stand-in until its `image` is set. To add one, put the file in `public/images/encanto/` and set the slot's `image`, e.g. `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`. Portraits are cropped to a 3:4 to 4:5 frame, so a portrait-orientation still works best. Stills open in the lightbox once set.
+- **Rooms:** the six doors at the end are a teaser only. The room-to-character mapping is deliberately not shown yet.
+
 ---
 
 ## The storybook artwork
@@ -160,8 +168,8 @@ Colours inside the illustrations use the brand palette. The house's colours are 
 - **Palette:** Deep Burgundy `#722F3E`, Warm Parchment `#D8C3A5`, Olive Green `#68734B`, Terracotta `#C47750`, Warm Cream `#E8D9C5`, plus tints derived from them (tokens in `src/app/globals.css`). Terracotta is used for fills and lines; small text uses burgundy for contrast.
 - **Type:** Cormorant Garamond (headings), DM Sans (body), Caveat (handwritten annotations, class `hand`).
 - **Paper:** `paper-sheet` (ruled journal page), `paper-plain`, `print` (photo print) and `tape` utility classes in `globals.css`.
-- **Encanto, kept subtle:** arched "Casita door" frames, a candle-flame mark, chapter doors that swing open, and the film's ideas (doors, courtyard, candle, cracks) presented as spatial principles rather than characters or imagery.
+- **Encanto, kept subtle:** arched "Casita door" frames, a candle-flame mark, chapter doors that swing open, and the film's ideas (doors, courtyard, candle, cracks) presented as spatial principles. The homepage *Inspiration* section names the six characters that shaped the concept, styled as a design journal rather than a fan page.
 - **Motion:** clip-path image reveals, masked headline reveals, a parallax hero, a pinned horizontal "film to floor plan" sequence, a one-time intro loader per session, and page fades. Visitors with "reduce motion" turned on get static versions.
 - **Accessibility:** skip link, keyboard-operable lightbox / slideshow / compare slider, ARIA tabs and states, visible focus rings, alt text on every image.
 
-The concept is inspired by Disney's *Encanto*. This is an academic project and isn't affiliated with Disney. No film imagery is used.
+The concept is inspired by Disney's *Encanto*. This is an academic project and isn't affiliated with Disney. Any film stills added to `public/images/encanto/` are used for academic reference only.

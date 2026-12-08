@@ -1,8 +1,8 @@
 import { ChapterDoors } from "@/components/home/ChapterDoors";
 import { HomeHero } from "@/components/home/HomeHero";
+import { EncantoStory } from "@/components/home/encanto/EncantoStory";
 import { EnterCasita } from "@/components/home/EnterCasita";
 import { FamilyJournal } from "@/components/home/FamilyJournal";
-import { InspirationCollage } from "@/components/home/InspirationCollage";
 import { StoryBehind } from "@/components/home/StoryBehind";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { Figure } from "@/components/gallery/Figure";
@@ -108,8 +108,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The inspiration — scrapbook collage */}
-      <InspirationCollage />
+      {/* The inspiration — Encanto as the foundation of CASITA (six movements) */}
+      <EncantoStory />
 
       {/* Enter CASITA — the approach and the model placeholder */}
       <EnterCasita />

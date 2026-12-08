@@ -200,28 +200,7 @@ export const userAnalysis = {
     "CASITA is designed for every generation of a family at once — and for the people who guide them. [Add your user analysis summary here.]",
 };
 
-/**
- * "The Inspiration": the scrapbook collage. Swap any image for your own
- * references; `note` is the handwritten caption beside it.
- */
-export const inspiration = {
-  title: "The inspiration",
-  intro:
-    "Colombian colonial architecture, the idea of a house that is alive and part of the family, the plants of the courtyard and the honest materials of the region.",
-  street: { ...photos.cartagena, caption: "Colonial street, Cartagena — timber balconies & bougainvillea (placeholder photo)" },
-  materials: [
-    { media: photos.plaster, note: "lime plaster" },
-    { media: photos.brick, note: "fired clay" },
-    { media: photos.linen, note: "woven linen" },
-  ],
-  candle: photos.candle,
-  concepts: [
-    "a house that is part of the family",
-    "doors that open onto each person",
-    "a courtyard at the heart",
-  ],
-  references: ["[Your reference image — Colombian colonial]", "[Your reference image — Encanto concept]"],
-};
+/* "The Inspiration" (Encanto) lives in src/content/encanto.ts */
 
 /** "Enter CASITA": the approach to the building and the 3D model placeholder */
 export const enterCasita = {
