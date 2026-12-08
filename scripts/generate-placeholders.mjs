@@ -216,34 +216,6 @@ function section(file, title, variant = 0) {
   save(file, frame(title, file, body));
 }
 
-function conceptDev(file) {
-  const steps = [
-    `<circle r="110" fill="${C.candle}" fill-opacity=".25" stroke="${C.candle}" stroke-width="3"/>`,
-    `<path d="M-110 120 V0 A110 110 0 0 1 110 0 V120Z" fill="${C.rose}" fill-opacity=".3" stroke="${C.terracotta}" stroke-width="3"/>`,
-    `<path d="M-130 120 V-20 L0 -130 L130 -20 V120Z" fill="${C.sage}" fill-opacity=".25" stroke="${C.ink}" stroke-width="3"/><path d="M-40 120 V40 A40 40 0 0 1 40 40 V120" fill="none" stroke="${C.ink}" stroke-width="3"/>`,
-    `<g stroke="${C.ink}" stroke-width="3" fill="${C.terracotta}" fill-opacity=".15"><rect x="-140" y="-120" width="120" height="110"/><rect x="20" y="-120" width="120" height="110"/><rect x="-140" y="10" width="280" height="110"/></g><circle r="34" fill="${C.candle}" fill-opacity=".6"/>`,
-  ];
-  const labels = ["[Idea]", "[Form]", "[House]", "[Plan]"];
-  const body = steps
-    .map((s, i) => `<g transform="translate(${260 + i * 360} 470)">${s}</g>${text(260 + i * 360, 680, labels[i], { size: 30, font: SERIF, style: 'font-style="italic"' })}${text(260 + i * 360, 720, "[describe this step]", { size: 16, fill: C.stone })}${i < 3 ? `<line x1="${400 + i * 360}" y1="470" x2="${480 + i * 360}" y2="470" stroke="${C.ink}" stroke-width="2" marker-end="url(#arr)"/>` : ""}`)
-    .join("");
-  save(file, frame("Concept development", file, body));
-}
-
-function conceptTrans(file) {
-  const rows = ["The living house", "The doors", "The courtyard", "The candle", "The cracks"];
-  const body =
-    text(420, 150, "IN THE FILM", { size: 16, weight: 700, ls: 4, fill: C.terracotta }) +
-    text(1180, 150, "IN THE SPACE", { size: 16, weight: 700, ls: 4, fill: C.terracotta }) +
-    rows
-      .map((r, i) => {
-        const y = 240 + i * 135;
-        return `${text(420, y, r, { size: 34, font: SERIF })}<line x1="640" y1="${y - 10}" x2="960" y2="${y - 10}" stroke="${C.ink}" stroke-dasharray="4 8" stroke-width="2" marker-end="url(#arr)"/>${text(1180, y, "[design translation]", { size: 30, font: SERIF, fill: C.stone, style: 'font-style="italic"' })}`;
-      })
-      .join("");
-  save(file, frame("From film to space", file, body));
-}
-
 function caseZoning(file) {
   zoning(file, "Case study — zoning analysis", 1);
 }
@@ -282,8 +254,6 @@ furniture("furniture-layout.svg");
 detail("detail-plan.svg");
 section("section-aa.svg", "Section A–A", 0);
 section("section-bb.svg", "Section B–B", 1);
-conceptDev("concept-development.svg");
-conceptTrans("concept-translation.svg");
 caseZoning("case-zoning.svg");
 save("case-circulation.svg", frameCirc("case-circulation.svg"));
 contours();

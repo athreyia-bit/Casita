@@ -101,16 +101,22 @@ export type Swatch = {
   role: string;
 };
 
-export type Material = {
+/** One physical sample on the material board */
+export type MaterialSample = {
   code: string;
   name: string;
+  /** One of the eight material groups, e.g. "Wall finishes" */
   category: string;
-  finish: string;
+  /** Where it is intended to be used — taken from the material brief */
   application: string;
   description: string;
-  /** Either a photo texture or a flat colour fallback */
-  texture?: Media;
+  texture: Media;
+  /** How the sample is cut on the board */
+  shape: "chip" | "slab" | "tile" | "plank" | "brick" | "disc" | "rooftile" | "fabric";
+  /** Base colour under the texture (also the fallback while it loads) */
   color: string;
+  /** Optional colour wash over the texture, e.g. to show a tinted plaster */
+  tint?: string;
 };
 
 export type DiagramGroup = {

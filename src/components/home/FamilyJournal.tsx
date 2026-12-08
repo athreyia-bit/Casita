@@ -20,8 +20,7 @@ function PageHead({ n, title }: { n: string; title: string }) {
 /**
  * "Understanding the Family" — the research set out as pages of an
  * architectural research journal: problem identification, data
- * collection and user analysis. All findings remain placeholders until
- * they are written into src/content/home.ts.
+ * collection and user analysis. Copy lives in src/content/home.ts.
  */
 export function FamilyJournal() {
   return (
@@ -44,34 +43,35 @@ export function FamilyJournal() {
           {/* left page — problem identification */}
           <Reveal className="paper-sheet relative p-7 md:-rotate-[0.7deg] md:p-10 md:pr-14">
             <PageHead n="01" title={problemIdentification.title} />
-            <p className="mt-6 leading-relaxed text-earth/80">
-              <Rich text={problemIdentification.intro} />
-            </p>
-            <ol className="mt-6 space-y-4">
+            <p className="mt-4 font-serif text-xl italic text-burgundy">{problemIdentification.subtitle}</p>
+            <p className="mt-5 leading-relaxed text-earth/80">{problemIdentification.intro}</p>
+            <p className="hand mt-8 text-xl text-earth/60">barriers to connection —</p>
+            <ol className="mt-3 space-y-5">
               {problemIdentification.points.map((p, i) => (
-                <li key={i} className="grid grid-cols-[2rem_1fr] items-baseline gap-2">
-                  <span className="hand text-2xl text-burgundy">{i + 1}.</span>
-                  <span className="text-[15px] text-earth/85">
-                    <Rich text={p} />
+                <li key={p.title} className="grid grid-cols-[2rem_1fr] items-baseline gap-2">
+                  <span className="hand text-2xl text-burgundy">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="block font-serif text-xl leading-snug">{p.title}</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-earth/80">{p.body}</span>
                   </span>
                 </li>
               ))}
             </ol>
+            <div className="mt-8 border-l-2 border-burgundy/60 pl-5">
+              <p className="eyebrow text-burgundy">Design opportunity</p>
+              <p className="mt-2 font-serif text-[1.3rem] italic leading-snug text-ink">{problemIdentification.opportunity}</p>
+            </div>
             <div className="mt-10 grid grid-cols-[1.1fr_1fr] items-end gap-6">
               <figure className="print relative -rotate-2">
                 <span aria-hidden className="tape -top-3 left-1/2 -translate-x-1/2 rotate-3" />
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <SmartImage media={problemIdentification.image} sizes="240px" className="absolute inset-0" imgClassName="sepia-[0.25]" />
                 </div>
-                <figcaption className="hand absolute inset-x-0 bottom-1.5 text-center text-base text-earth/70">
-                  <Rich text="[site / precedent photo]" />
-                </figcaption>
+                <figcaption className="hand absolute inset-x-0 bottom-1.5 text-center text-base text-earth/70">{problemIdentification.imageCaption}</figcaption>
               </figure>
               <div className="relative">
                 <CasitaDrawing className="w-full text-earth/75" />
-                <p className="hand mt-1 text-center text-base text-earth/60">
-                  <Rich text={problemIdentification.sketchNote} />
-                </p>
+                <p className="hand mt-1 text-center text-base text-earth/60">{problemIdentification.sketchNote}</p>
               </div>
             </div>
             {/* binding shadow */}
@@ -89,12 +89,21 @@ export function FamilyJournal() {
                   <span className="font-serif text-sm italic text-burgundy">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-serif text-xl">{m.name}</span>
                   <span className="col-start-2 text-sm text-earth/75 sm:col-start-3">
-                    <Rich text={m.detail} />
+                    {m.detail}
+                    {m.list && (
+                      <span className="mt-2 block space-y-1">
+                        {m.list.map((x) => (
+                          <span key={x} className="block font-serif text-[15px] italic text-ink/85">
+                            — {x}
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="hand mt-10 text-xl text-earth/60">in numbers —</p>
+            <p className="hand mt-10 text-xl text-earth/60">research scope —</p>
             <div className="mt-3 grid grid-cols-3 divide-x divide-ink/15 border-y border-ink/15">
               {research.figures.map((f) => (
                 <div key={f.label} className="px-2 py-6 text-center">
@@ -103,11 +112,18 @@ export function FamilyJournal() {
                 </div>
               ))}
             </div>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-earth/55">
+              {research.notConducted.map((x) => (
+                <span key={x}>
+                  {x}: <span className="text-earth/80">not conducted</span>
+                </span>
+              ))}
+            </p>
             <Botanical kind="fern" className="absolute -bottom-8 -right-6 w-24 opacity-70" />
           </Reveal>
 
           <Annotation arrow="down" className="absolute -top-14 left-[44%] hidden md:flex" rotate={4}>
-            fill in from fieldwork
+            from the fieldwork
           </Annotation>
         </div>
 

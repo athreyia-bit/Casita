@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
+import { ConceptEvolution, SpatialTranslation } from "@/components/concept/ConceptEvolution";
 import { HorizontalParallels } from "@/components/concept/HorizontalParallels";
 import { MaterialBoard } from "@/components/concept/MaterialBoard";
 import { Moodboard } from "@/components/concept/Moodboard";
-import { Palette } from "@/components/concept/Palette";
-import { Figure } from "@/components/gallery/Figure";
+import { NarrativeChapters } from "@/components/concept/NarrativeChapters";
+import { Palette, PaletteApplications } from "@/components/concept/Palette";
+import { CharacterSpaces } from "@/components/concept/spaces/CharacterSpaces";
 import { Filmstrip } from "@/components/gallery/Filmstrip";
-import { Reveal } from "@/components/motion/Reveal";
 import { NextChapter } from "@/components/sections/NextChapter";
 import { PageHero } from "@/components/sections/PageHero";
-import { Rich } from "@/components/ui/Rich";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
-  conceptDiagrams,
+  characterSpaces,
   conceptIntro,
   furnitureAndLighting,
+  furnitureIntro,
+  materialGroups,
+  materialStrategy,
   materials,
   moodTags,
   moodboard,
   narrative,
   palette,
+  paletteApplications,
+  paletteContinuity,
+  paletteIntro,
+  spacesIntro,
 } from "@/content/concept";
 import { photos } from "@/content/media";
 
@@ -43,12 +50,16 @@ export default function ConceptPage() {
           number="3.1"
           eyebrow="Concept development"
           title="From a story about a house to a house that holds stories."
-          intro="[Describe how the concept evolved — sketches, iterations and the moment the Encanto idea took shape.]"
         />
-        <div className="mt-14 grid gap-6 md:mt-20 md:grid-cols-12">
-          <Figure media={conceptDiagrams[0]} group={conceptDiagrams} index={0} aspect="aspect-[16/11]" fit="contain" className="md:col-span-7" sizes="60vw" label="Dwg. 3.1" />
-          <Figure media={conceptDiagrams[1]} group={conceptDiagrams} index={1} aspect="aspect-[16/11]" fit="contain" className="md:col-span-5 md:mt-32" sizes="40vw" label="Dwg. 3.2" />
-        </div>
+        <ConceptEvolution />
+      </section>
+
+      {/* 3.1 continued: the five character-inspired spaces */}
+      <CharacterSpaces intro={spacesIntro} spaces={characterSpaces} />
+
+      {/* 3.1 continued: spatial translation + concept statement */}
+      <section className="container-x py-20 md:py-32">
+        <SpatialTranslation />
       </section>
 
       {/* Encanto inspiration */}
@@ -67,19 +78,7 @@ export default function ConceptPage() {
       {/* Design narrative */}
       <section className="container-x py-20 md:py-32">
         <SectionHeading number="3.3" eyebrow="Design narrative" title="The story the building tells." />
-        <ol className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
-          {narrative.map((c, i) => (
-            <Reveal as="li" key={i} delay={i * 0.1} className={`border-t border-ink/15 pt-6 ${i === 1 ? "md:mt-16" : i === 2 ? "md:mt-32" : ""}`}>
-              <p className="font-serif text-sm italic text-burgundy">{c.label}</p>
-              <h3 className="mt-3 text-3xl">
-                <Rich text={c.title} />
-              </h3>
-              <p className="mt-3 leading-relaxed text-earth/80">
-                <Rich text={c.body} />
-              </p>
-            </Reveal>
-          ))}
-        </ol>
+        <NarrativeChapters chapters={narrative} />
       </section>
 
       {/* Moodboard */}
@@ -88,7 +87,7 @@ export default function ConceptPage() {
           number="3.4"
           eyebrow="Moodboard"
           title="Warm, worn, gathered."
-          intro="Filter the board by theme, shuffle the collage or switch to an even grid. Click any image to see it large."
+          intro="The visual identity of a colourful Colombian colonial family home. Filter the board by theme, shuffle the collage or switch to an even grid. Click any image to see it large."
         />
         <div className="mt-14 md:mt-20">
           <Moodboard items={moodboard} tags={moodTags} />
@@ -98,19 +97,26 @@ export default function ConceptPage() {
       {/* Palette */}
       <section className="py-20 md:py-32">
         <div className="container-x">
-          <SectionHeading number="3.5" eyebrow="Colour palette" title="Colours of earth and candlelight." intro="[Explain the colour strategy and how it shifts between gathering, play and quiet spaces.] Hover a colour to read its role; click to copy its value." />
+          <SectionHeading number="3.5" eyebrow="Colour palette" title="Colours of earth and candlelight." intro={paletteIntro} />
           <div className="mt-14 md:mt-20">
             <Palette swatches={palette} />
           </div>
+          <PaletteApplications swatches={palette} applications={paletteApplications} continuity={paletteContinuity} />
         </div>
       </section>
 
       {/* Material board */}
       <section className="contours bg-sand/50 py-20 md:py-32" id="materials">
         <div className="container-x">
-          <SectionHeading number="3.6" eyebrow="Material board & textures" title="Materials that feel like home." intro="[Summarise the material strategy: natural, tactile, durable and safe for all ages.] Select a sample to read its specification." />
-          <div className="mt-14 md:mt-20">
-            <MaterialBoard materials={materials} />
+          <SectionHeading
+            number="3.6"
+            eyebrow="Material board & textures"
+            title="Materials that feel like home."
+            intro="Hover over a sample to lift it and read its label; click to see it larger."
+          />
+          <p className="mt-10 max-w-4xl font-serif text-[clamp(1.2rem,1.8vw,1.5rem)] leading-relaxed text-ink/85 md:mt-14">{materialStrategy}</p>
+          <div className="mt-12 md:mt-16">
+            <MaterialBoard materials={materials} groups={materialGroups} />
           </div>
         </div>
       </section>
@@ -118,7 +124,7 @@ export default function ConceptPage() {
       {/* Furniture & lighting */}
       <section className="py-20 md:py-32">
         <div className="container-x mb-4">
-          <SectionHeading number="3.7" eyebrow="Furniture & lighting inspiration" title="Things to gather around." intro="[Describe the furniture and lighting direction — scale, softness, warmth and flexibility.]" />
+          <SectionHeading number="3.7" eyebrow="Furniture & lighting inspiration" title="Things to gather around." intro={furnitureIntro} />
         </div>
         <Filmstrip items={furnitureAndLighting} />
       </section>

@@ -90,35 +90,41 @@ export const healingConcept = {
   image: photos.familyPlay,
 };
 
-/** Research & data collection — all placeholders until findings are added */
+/** Research & data collection — page 02 of the research journal */
 export const research = {
   title: "Listening before drawing.",
   intro:
-    "An exploration of family healing environments through literature, precedent studies and first-hand observation, informing a more experiential approach to therapeutic interior spaces.",
+    "The research process combined literature review, architectural precedent studies and first-hand spatial observation to understand how interior environments can support family wellbeing and healing.",
   methods: [
     {
       name: "Literature Review",
-      detail: "Review of two literature sources exploring therapeutic environments, family wellbeing and the relationship between interior spaces and human behaviour.",
+      detail:
+        "Two literature sources reviewed to explore therapeutic environments, family wellbeing, human behaviour and the influence of interior spaces on emotional experiences.",
     },
     {
       name: "Literature Case Studies",
-      detail: "Analysis of two precedent projects to understand their spatial organisation, design strategies, user experiences and approaches to healing environments.",
+      detail:
+        "Two architectural precedents studied. The studies explored spatial organisation, natural elements, materiality, circulation and the creation of supportive, non-institutional environments.",
+      list: ["Maggie's Manchester — Foster + Partners", "Compos Mentis — SpaceMatters"],
     },
     {
       name: "Live Case Study",
-      detail: "A first-hand visit to an existing project to understand its spatial qualities, architectural elements and relationship between users and the built environment.",
+      detail:
+        "AMAHA Clinic, Thannisandra, Bengaluru. A first-hand visit to understand the spatial organisation, interior environment and functional requirements of an existing mental healthcare setting.",
     },
     {
       name: "Spatial Observation",
-      detail: "On-site observation of spatial planning, circulation, materiality, ambience and functional relationships to identify relevant design considerations.",
+      detail:
+        "On-site observation of the built environment, focusing on spatial planning, circulation, material finishes, lighting, ambience and the relationship between spaces and their users.",
     },
-  ],
-  /** Counts of the research actually carried out — no surveys or interviews were conducted */
+  ] as { name: string; detail: string; list?: string[] }[],
+  /** Research scope — the research actually carried out */
   figures: [
     { value: "02", label: "Literature sources" },
-    { value: "02", label: "Literature case studies" },
-    { value: "01", label: "Live case study" },
+    { value: "02", label: "Architectural precedent studies" },
+    { value: "01", label: "Live case studies" },
   ],
+  notConducted: ["Surveys", "Interviews"],
 };
 
 export const userGroups = [
@@ -181,17 +187,31 @@ export const story = {
   ],
 };
 
-/** "Understanding the Family": the research journal. Placeholders until filled in. */
+/** "Understanding the Family": page 01 of the research journal */
 export const problemIdentification = {
   title: "Problem identification",
-  intro: "[State the problem in your own words: what stops families from seeking or continuing therapy together?]",
+  subtitle: "Understanding the barriers to family connection.",
+  intro:
+    "Family therapy is often approached through formal consultations and structured conversations. However, creating an environment where every family member feels comfortable enough to communicate, participate and reconnect remains an important design consideration.",
   points: [
-    "[Barrier to connection 01 — from your research]",
-    "[Barrier to connection 02 — from your research]",
-    "[Barrier to connection 03 — from your research]",
+    {
+      title: "The formality of traditional therapy environments",
+      body: "Clinical settings can feel unfamiliar or intimidating, making it difficult for some families to feel relaxed and open during conversations.",
+    },
+    {
+      title: "Difficulty communicating across generations",
+      body: "Different ages, personalities and emotional needs can make it challenging for family members to understand one another and communicate comfortably.",
+    },
+    {
+      title: "Healing limited to conversation",
+      body: "Relying primarily on structured discussions may overlook opportunities for families to connect through shared experiences, creative activities and everyday interactions.",
+    },
   ],
-  image: photos.workspace,
-  sketchNote: "[margin note — a first thought]",
+  opportunity:
+    "Can interior spaces encourage family healing beyond the conventional consultation room, using shared activities, familiar domestic settings and sensory experiences to bring people together?",
+  image: photos.therapyRoom,
+  imageCaption: "the formal consultation room",
+  sketchNote: "beyond the consultation room",
 };
 
 export const userAnalysis = {

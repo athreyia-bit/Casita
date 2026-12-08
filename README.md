@@ -6,7 +6,7 @@ The website for **CASITA**, a psychology-based family retreat and workshop centr
 |---|---|---|
 | I · The Foundation | `/` | the story behind CASITA (problem ↔ solution), research journal, The Inspiration (Encanto), Enter CASITA |
 | II · The Discovery | `/case-studies` | literature + live case studies |
-| III · The Soul of Casita | `/concept` | concept, moodboard, material board |
+| III · The Soul of Casita | `/concept` | concept evolution, five character-inspired spaces, design narrative, moodboard, colour palette, material board, furniture & lighting |
 | IV · The Blueprint | `/planning` | zoning, adjacency, plans and sections |
 | V · Step Inside | `/renders` | 3D model (to come) and renderings |
 
@@ -61,7 +61,7 @@ src/
     home.ts           hero, problem, solution, philosophy, research, users, insights
     encanto.ts        The Inspiration: Encanto story, six characters, film-still slots
     caseStudies.ts    Literature Study 1 (Maggie's Manchester), Literature Study 2 (Compos Mentis), Live Case Study (Amaha)
-    concept.ts        Encanto parallels, narrative, moodboard, palette, materials
+    concept.ts        concept evolution, five spaces, In Encanto/In Casita table, Encanto parallels, design narrative, moodboard, palette (+ per-space use), material samples, furniture & lighting
     planning.ts       diagram groups, adjacency matrix data, plan sets
     renders.ts        renders, model ↔ render comparison, model views
     types.ts          shapes of the content above
@@ -117,6 +117,26 @@ The *Adjacency Matrix* tab is an interactive copy of the student's matrix sheet 
 - If the sheet changes, update the image and these entries together.
 
 Visitors can hover over or tap a cell to read a relationship, hover a room to trace its row and column, or select a room (its name, its letter or its space-key entry) to see its floor and every essential, desirable and keep-apart relationship. The component is `src/components/planning/AdjacencyMatrix.tsx`, passed to the diagram viewer through its `panels` prop.
+
+### Concept development (3.1 on `/concept`)
+*From a story about a house to a house that holds stories.* All its text is in `src/content/concept.ts`:
+
+- `conceptEvolution` holds the designer's seven paragraphs. `evolutionSteps` holds the seven steps of the evolution graphic (Fig. 3.1), grouped into three phases: the question, the film's emotional narrative and the architectural concept.
+- `characterSpaces` holds the five spaces (The Highlands, The Nest, The Hearth, Blooming Valley, The Dune) with their function, inspiration, text, colour and handwritten note. Each is shown as its own visual story: an arched window onto an original illustrated scene (`src/components/concept/spaces/SpaceArt.tsx`), taped film-still prints and the text. The Dune also lists its three influences (Luisa, Dolores, Bruno) as separate cards.
+- `spatialTranslation` holds the *In Encanto / In Casita* table (Fig. 3.2). `conceptClosing` holds the closing statement.
+- **Film stills:** these work the same way as on the homepage (see below). Character portraits are shared with `src/content/encanto.ts`, so setting a portrait's `image` there fills it on both pages. The other slots (the mountains, Abuela with the family, Julieta cooking, Isabela's flowers, sand textures, a Colombian mountain landscape) are set in `characterSpaces[].stills`.
+
+### Chapter III, sections 3.3–3.7 (`/concept`)
+All text and data is in `src/content/concept.ts`. The photos are listed once in `src/content/media.ts`, under `refs` (moodboard and furniture references) and `textures` (material close-ups). They are Unsplash photographs chosen for the Colombian colonial / Encanto direction, and any of them can be swapped for your own images.
+
+- **3.3 Design narrative:** `narrative` holds three chapters (label, title, subtitle, body). Each has a small hand-drawn line sketch (`NarrativeChapters.tsx`), joined by a dotted path.
+- **3.4 Moodboard:** `moodboard` and `moodTags`. The tags are Architecture, Colour, Texture, Nature, Furniture, Light, Family and Encanto, and they drive the filters.
+- **3.5 Colour palette:** `palette` holds six colours. Clicking a swatch copies its hex (with a fallback for browsers that block the clipboard API). `paletteApplications` and `paletteContinuity` show how each space uses the palette.
+- **3.6 Material board:** `materials` holds 22 samples in the 8 `materialGroups`. Each sample has a `shape` (chip, slab, tile, plank, brick, disc, rooftile, fabric) that sets how it is cut on the board, and an optional `tint` (e.g. the terracotta-toned plaster). On desktop the samples sit on one composed board. Their positions are the `layout` table in `MaterialBoard.tsx`, so add an entry there for any new sample. On phones and tablets they are grouped by material. Hovering a sample lifts it and shows its label; clicking opens it in the lightbox. No manufacturers or specifications are listed, only the intended use.
+- **3.7 Furniture & lighting:** `furnitureIntro` and `furnitureAndLighting` (each with a short caption) feed the existing carousel.
+
+### Research journal (homepage, pages 01–02)
+`problemIdentification` (three barriers plus the design opportunity) and `research` (four methods and the research scope: 2 literature sources, 2 precedent studies, 1 live case study; surveys and interviews not conducted) in `src/content/home.ts`.
 
 ### The Inspiration (Encanto)
 The homepage's *Inspiration* section (`#inspiration`, components in `src/components/home/encanto/`) tells the concept in six parts: *A house full of stories*, the six characters (Abuela, Bruno, Luisa, Isabela, Dolores, Julieta), *A family under one roof, but not together*, *The Casita*, *From Encanto to CASITA*, and *Every room holds a story*. All its text is in `src/content/encanto.ts`.
