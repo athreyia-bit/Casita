@@ -35,11 +35,17 @@ Each portrait must go on the matching character.
 | Portrait: Dolores | ✅ `dolores.jpg` |
 | Portrait: Julieta | ✅ `julieta.jpg` |
 
-The portraits also appear on `/concept` (*The spaces*), and fill in there automatically.
-
-### Also on `/concept` (`src/content/concept.ts`, the spaces' `stills`)
-| Slot | Status |
+### `/concept`: *Five character-inspired spaces* (`characterSpaces[].render`)
+One rendered SketchUp image per space. The old film-still, reference and portrait frames were removed; a space without a render is shown as text only.
+| Space | Render |
 |---|---|
+| The Highlands | Pending (text-only until supplied) |
+| The Nest | Pending (text-only until supplied) |
+| The Hearth | Pending (text-only until supplied) |
+| Blooming Valley | Pending (text-only until supplied) |
+| The Dune | Pending (text-only until supplied) |
+
+---|---|
 | Film still: the mountains around the Madrigal home | Pending |
 | Reference: Colombian mountain landscape | Pending |
 | Film still: Abuela with the family | Pending |
@@ -95,4 +101,4 @@ All five supplied photographs are placed; frames with no photograph were removed
 | Documentation grid | ✅ `consultation-room.jpg` (plus the four above) |
 | Site-visit sketches: spatial planning, circulation | Frames removed (no sketches supplied) |
 
-**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · Amaha complete (5 photos, 2 sketch frames removed) · Encanto collage + 6 portraits complete · 6 `/concept` film stills pending.
+**Totals:** 22 supplied (20 originals + 2 A3 sheets) · 14 case-study originals pending · Amaha complete (5 photos, 2 sketch frames removed) · Encanto collage + 6 portraits complete · 5 space renders pending (`/concept`).

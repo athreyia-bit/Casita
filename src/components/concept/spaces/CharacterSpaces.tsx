@@ -1,19 +1,15 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { StillPrint } from "@/components/home/encanto/StillPrint";
-import { Annotation } from "@/components/illustration/Annotation";
-import { Botanical } from "@/components/illustration/Botanical";
-import { Butterfly } from "@/components/illustration/Butterfly";
+import { Figure } from "@/components/gallery/Figure";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import type { CharacterSpace } from "@/content/concept";
-import { InfluenceMark, SpaceArt } from "./SpaceArt";
+import { InfluenceMark } from "./SpaceArt";
 
 /**
- * The five character-inspired spaces, each told as its own visual story:
- * an arched window onto an illustrated scene, taped film stills, a
- * handwritten note, and the space's name, function and inspiration.
+ * The five character-inspired spaces. Each is built around one large
+ * rendered image of its design (`render` in concept.ts), with the space's
+ * name, function, inspiration and description below. A space whose render
+ * has not been supplied yet is shown as text only, with no empty frame.
  */
 export function CharacterSpaces({ intro, spaces }: { intro: { eyebrow: string; title: string }; spaces: CharacterSpace[] }) {
   return (
@@ -48,9 +44,9 @@ export function CharacterSpaces({ intro, spaces }: { intro: { eyebrow: string; t
           </Reveal>
         </div>
 
-        <div className="mt-16 space-y-28 md:mt-24 md:space-y-40">
-          {spaces.map((s, i) => (
-            <SpaceStory key={s.id} space={s} flip={i % 2 === 1} />
+        <div className="mt-16 space-y-20 md:mt-24 md:space-y-28">
+          {spaces.map((s) => (
+            <SpaceStory key={s.id} space={s} />
           ))}
         </div>
       </div>
@@ -58,72 +54,24 @@ export function CharacterSpaces({ intro, spaces }: { intro: { eyebrow: string; t
   );
 }
 
-function SpaceStory({ space: s, flip }: { space: CharacterSpace; flip: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const lift = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const [first, second] = s.stills;
-
+function SpaceStory({ space: s }: { space: CharacterSpace }) {
   return (
-    <article ref={ref} id={`space-${s.id}`} className="scroll-mt-28" aria-labelledby={`space-${s.id}-name`}>
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* ── the picture: arched window, scene, film stills ── */}
-        <div className={`group relative lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}>
-          <Reveal className="relative mx-auto w-[86%] max-w-[460px] sm:w-[70%] lg:w-[78%]">
-            <div
-              className="relative rounded-t-full p-[5%] shadow-[0_40px_60px_-40px_rgba(43,27,24,0.55)] transition-transform duration-700 ease-[var(--ease-casita)] group-hover:-translate-y-1.5"
-              style={{ backgroundColor: s.color }}
-            >
-              <div className="rounded-t-full bg-parchment p-[3.5%]">
-                <div className="arch relative aspect-[4/5] overflow-hidden">
-                  <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[var(--ease-casita)] group-hover:scale-[1.045]">
-                    <SpaceArt motif={s.motif} />
-                  </div>
-                  {/* warm light on hover */}
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                    style={{ background: "radial-gradient(circle at 50% 30%, rgba(246,217,160,0.35), transparent 60%)" }}
-                  />
-                </div>
-              </div>
-              {/* sill + label */}
-              <span className="absolute -bottom-3 left-1/2 h-3 w-[112%] -translate-x-1/2 rounded-sm bg-parchment shadow-sm" aria-hidden />
-            </div>
-            <span
-              className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-paper shadow-sm"
-              style={{ backgroundColor: s.color }}
-            >
-              {s.number} · {s.function}
-            </span>
-          </Reveal>
+    <article id={`space-${s.id}`} className="scroll-mt-28 border-t pt-12 md:pt-16" style={{ borderColor: `${s.color}40` }} aria-labelledby={`space-${s.id}-name`}>
+      {/* the render: the main visual for the space, once supplied */}
+      {s.render && (
+        <Figure
+          media={s.render}
+          aspect={s.render.frame ?? "aspect-[16/9]"}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="mb-12 md:mb-16"
+          label={`${s.number} · ${s.function}`}
+          from="left"
+        />
+      )}
 
-          {first && (
-            <motion.div style={{ y: lift }} className={`absolute top-[6%] z-10 w-[40%] max-w-[210px] sm:w-[32%] ${flip ? "-left-1 lg:-left-6" : "-right-1 lg:-right-6"}`}>
-              <StillPrint still={first} rotate={flip ? -5 : 5} tape={flip ? "right" : "left"} tint={s.color} sizes="220px" />
-            </motion.div>
-          )}
-          {second && (
-            <div className={`absolute bottom-[-6%] z-10 w-[36%] max-w-[190px] sm:w-[28%] ${flip ? "-right-1 lg:right-0" : "-left-1 lg:left-0"}`}>
-              <StillPrint still={second} aspect="aspect-[5/4]" rotate={flip ? 4 : -4} tape={flip ? "left" : "right"} tint={s.color} sizes="200px" />
-            </div>
-          )}
-
-          <Annotation
-            arrow={flip ? "up-right" : "up-left"}
-            arrowPosition="before"
-            className={`absolute -bottom-24 hidden md:flex ${flip ? "left-[6%] flex-row-reverse" : "right-[4%]"}`}
-            rotate={flip ? 3 : -3}
-            delay={0.3}
-          >
-            {s.note}
-          </Annotation>
-          {s.motif === "valley" && <Butterfly className="right-[18%] top-[30%] hidden lg:block" color="#c98a7a" drift="a" />}
-          {s.motif === "highlands" && <Botanical kind="fern" seed={4} className="absolute -bottom-6 left-[6%] hidden w-24 lg:block" />}
-        </div>
-
-        {/* ── the words ── */}
-        <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+        {/* ── name, function, inspiration ── */}
+        <div className="lg:col-span-5">
           <Reveal>
             <div className="flex items-baseline gap-4">
               <span className="font-serif text-6xl italic leading-none" style={{ color: s.color }}>
@@ -143,39 +91,40 @@ function SpaceStory({ space: s, flip }: { space: CharacterSpace; flip: boolean }
               </dd>
             </dl>
           </Reveal>
-          <Reveal delay={0.12} className="mt-6 space-y-4">
-            {s.body.slice(0, s.influences ? 1 : undefined).map((p) => (
-              <p key={p} className="leading-relaxed text-earth/85">
+        </div>
+
+        {/* ── the description ── */}
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-16">
+          <Reveal delay={0.12} className="space-y-4">
+            {s.body.map((p) => (
+              <p key={p} className="leading-relaxed text-earth/85 md:text-[1.05rem]">
                 {p}
               </p>
             ))}
           </Reveal>
-          {s.influences && (
-            <Reveal delay={0.2} className="mt-6">
-              <p className="leading-relaxed text-earth/85">{s.body[s.body.length - 1]}</p>
-            </Reveal>
-          )}
+          <Reveal delay={0.2}>
+            <p className="hand mt-6 text-2xl leading-snug" style={{ color: s.color }}>
+              {s.note}
+            </p>
+          </Reveal>
         </div>
       </div>
 
       {/* The Dune: three character influences, shown separately */}
       {s.influences && (
-        <div className="mt-24 md:mt-28">
+        <div className="mt-16 md:mt-20">
           <Reveal>
             <p className="eyebrow text-center text-burgundy">Three inspirations, one sensory room</p>
           </Reveal>
-          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+          <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
             {s.influences.map((f, i) => (
-              <Reveal as="li" key={f.character} delay={i * 0.1} className={i === 1 ? "md:mt-10" : ""}>
+              <Reveal as="li" key={f.character} delay={i * 0.1}>
                 <div
                   tabIndex={0}
                   className="group paper-plain relative h-full rounded-sm p-6 pt-8 shadow-[0_24px_40px_-30px_rgba(43,27,24,0.5)] outline-none transition-transform duration-500 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-burgundy/50"
                 >
                   <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-2" aria-hidden />
-                  <div className="mx-auto w-[62%] max-w-[200px]">
-                    <StillPrint still={f.still} aspect="aspect-[4/5]" rotate={[-3, 2, -2][i]} tape={false} tint={f.color} sizes="200px" />
-                  </div>
-                  <div className="mt-7 flex items-center gap-4">
+                  <div className="flex items-center gap-4">
                     <InfluenceMark idea={f.idea} color={f.color} />
                     <div>
                       <p className="font-serif text-2xl leading-none">{f.character}</p>

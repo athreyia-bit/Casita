@@ -1,6 +1,5 @@
-import { characters, type FilmStill } from "./encanto";
 import { photos, refs, textures } from "./media";
-import type { MaterialSample, MoodItem, Swatch } from "./types";
+import type { MaterialSample, Media, MoodItem, Swatch } from "./types";
 
 /**
  * CONCEPT, MOODBOARD & MATERIAL BOARD
@@ -41,10 +40,8 @@ export const narrative = [
 
 /* ── 3.1 Concept development ─────────────────────────────────────────
  * From a story about a house to a house that holds stories.
- * All copy below is the designer's own. Film stills: add files to
- * /public/images/encanto/ and set `image` on a slot (see encanto.ts).
- * Character portraits are shared with the homepage, so setting a
- * portrait's image in encanto.ts fills it here too. */
+ * All copy below is the designer's own. Each of the five spaces shows
+ * one rendered image of its design (`render`), once supplied. */
 
 export const conceptEvolution = {
   body: [
@@ -75,19 +72,12 @@ export const evolutionPhases = {
   space: "The architectural concept",
 };
 
-const portrait = (id: string): FilmStill => {
-  const c = characters.find((x) => x.id === id);
-  if (!c) throw new Error(`Unknown character ${id}`);
-  return c.portrait;
-};
-
 export type SpaceInfluence = {
   character: string;
   /** What the character brings to the space */
   idea: string;
   body: string;
   color: string;
-  still: FilmStill;
 };
 
 export type CharacterSpace = {
@@ -102,7 +92,12 @@ export type CharacterSpace = {
   motif: "highlands" | "nest" | "hearth" | "valley" | "dune";
   /** Handwritten margin note — words taken from the description */
   note: string;
-  stills: FilmStill[];
+  /**
+   * The one rendered image of this space (the designer's SketchUp render),
+   * e.g. `{ src: "/images/spaces/highlands.jpg", alt: "…", width: 1920, height: 1080 }`.
+   * Until it is set, the space is shown as text only (no empty frame).
+   */
+  render?: Media;
   influences?: SpaceInfluence[];
 };
 
@@ -124,10 +119,6 @@ export const characterSpaces: CharacterSpace[] = [
     color: "#68734B",
     motif: "highlands",
     note: "pause, settle in, feel protected",
-    stills: [
-      { slot: "Film still — the mountains around the Madrigal home", note: "the mountains that protect" },
-      { slot: "Reference — Colombian mountain landscape", note: "Colombian highlands" },
-    ],
   },
   {
     id: "nest",
@@ -142,7 +133,6 @@ export const characterSpaces: CharacterSpace[] = [
     color: "#722F3E",
     motif: "nest",
     note: "sit together, listen, understand",
-    stills: [portrait("abuela"), { slot: "Film still — Abuela with the family", note: "keeping the family together" }],
   },
   {
     id: "hearth",
@@ -157,7 +147,6 @@ export const characterSpaces: CharacterSpace[] = [
     color: "#B5843C",
     motif: "hearth",
     note: "healing through nourishment",
-    stills: [portrait("julieta"), { slot: "Film still — Julieta cooking in the kitchen", note: "healing through food" }],
   },
   {
     id: "valley",
@@ -172,7 +161,6 @@ export const characterSpaces: CharacterSpace[] = [
     color: "#C98A7A",
     motif: "valley",
     note: "growing → harvesting → cooking",
-    stills: [portrait("isabela"), { slot: "Film still — Isabela's flowers", note: "plant, nurture, grow" }],
   },
   {
     id: "dune",
@@ -187,28 +175,24 @@ export const characterSpaces: CharacterSpace[] = [
     color: "#C47750",
     motif: "dune",
     note: "slow down, explore, regulate",
-    stills: [{ slot: "Reference — sand & tactile textures", note: "sand, touch, sound" }],
     influences: [
       {
         character: "Luisa",
         idea: "Strength",
         body: "Luisa's strength informs the idea of finding inner resilience.",
         color: "#C47750",
-        still: portrait("luisa"),
       },
       {
         character: "Dolores",
         idea: "Sound",
         body: "Dolores inspires the use of sound and auditory experiences.",
         color: "#8F9773",
-        still: portrait("dolores"),
       },
       {
         character: "Bruno",
         idea: "Sand",
         body: "Bruno's association with sand and his isolated, introspective world informs the tactile sand experience.",
         color: "#68734B",
-        still: portrait("bruno"),
       },
     ],
   },
