@@ -4,7 +4,7 @@ The website for **CASITA**, a psychology-based family retreat and workshop centr
 
 | Chapter | Route | Contains |
 |---|---|---|
-| I · The Foundation | `/` | the story behind CASITA (problem ↔ solution), research journal, The Inspiration (Encanto), Enter CASITA |
+| I · The Foundation | `/` | the story behind CASITA (the problem), research journal (incl. user analysis), The Inspiration (Encanto + the Family Madrigal clip), Enter CASITA |
 | II · The Discovery | `/case-studies` | literature + live case studies |
 | III · The Soul of Casita | `/concept` | concept evolution, five character-inspired spaces, design narrative, moodboard, colour palette, material board, furniture & lighting |
 | IV · The Blueprint | `/planning` | zoning, adjacency, plans and sections |
@@ -139,11 +139,11 @@ All text and data is in `src/content/concept.ts`. The photos are listed once in 
 `problemIdentification` (three barriers plus the design opportunity) and `research` (four methods and the research scope: 2 literature sources, 2 precedent studies, 1 live case study; surveys and interviews not conducted) in `src/content/home.ts`.
 
 ### The Inspiration (Encanto)
-The homepage's *Inspiration* section (`#inspiration`, components in `src/components/home/encanto/`) tells the concept in six parts: *A house full of stories*, the six characters (Abuela, Bruno, Luisa, Isabela, Dolores, Julieta), *A family under one roof, but not together*, *The Casita*, *From Encanto to CASITA*, and *Every room holds a story*. All its text is in `src/content/encanto.ts`.
+The homepage's *Inspiration* section (`#inspiration`, components in `src/components/home/encanto/`) has five parts: *A house full of stories* (six film-still slots + the designer's text), the six characters (Abuela Alma, Bruno, Luisa, Isabela, Dolores, Julieta), *A family, in all its colours* (the film clip), *The Casita* and *From Encanto to CASITA*. All its text is in `src/content/encanto.ts`.
 
-- **Characters:** each portrait card reveals that character's burden and what it represents when hovered, focused or tapped. On phones the cards scroll sideways. Each character's accent colour (`color`) also colours its door in the roof and room-door illustrations.
-- **Film stills:** there are 13 image slots (3 in the opening collage, 6 character portraits, 1 family still, 3 Casita stills). Each slot shows a labelled illustrated stand-in until its `image` is set. To add one, put the file in `public/images/encanto/` and set the slot's `image`, e.g. `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`. Portraits are cropped to a 3:4 to 4:5 frame, so a portrait-orientation still works best. Stills open in the lightbox once set.
-- **Rooms:** the six doors at the end are a teaser only. The room-to-character mapping is deliberately not shown yet.
+- **Characters:** each portrait card reveals, on hover, focus or tap, what the character represents and the Casita space it inspired (`represents`, `inspired`). These are the designer's interpretations, and a note under the cards says so. On phones the cards scroll sideways.
+- **Film stills:** there are 12 image slots: 6 in the *A house full of stories* collage (Casita exterior, the family's doors, the courtyard, the living house & tiles, the family together, rebuilding Casita) and 6 character portraits. Each slot shows a labelled stand-in until its `image` is set. To add one, put the file in `public/images/encanto/` and set the slot's `image`, e.g. `image: { src: "/images/encanto/abuela.jpg", alt: "Abuela Alma Madrigal", width: 800, height: 1000 }`. Portraits are cropped to a 3:4 to 4:5 frame, so a portrait-orientation still works best. Stills open in the lightbox once set.
+- **Film clip:** `FamilyClip.tsx` embeds the official "The Family Madrigal" video (DisneyMusicVEVO, `familyClip.videoId`) with YouTube's own player (youtube-nocookie). It only loads as the section nears the viewport, never autoplays, and plays 00:00–01:17 only: the player's `end` setting stops it at 77 s, and a check every 250 ms also catches seeking past 01:17 and cues the clip back to the start. Nothing is downloaded or re-hosted.
 
 ---
 

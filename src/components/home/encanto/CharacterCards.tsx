@@ -13,7 +13,8 @@ const tilt = [-2.2, 1.6, -1.2, 2, -1.8, 1.2];
 /**
  * "One family, different burdens" — six taped portraits. Hover, focus or
  * tap a portrait and a note slides up over it with that character's
- * burden and what it represents. On phones the cards scroll sideways.
+ * burden, what it represents and the space it inspired in Casita. On
+ * phones the cards scroll sideways.
  */
 export function CharacterCards({ list }: { list: Character[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -63,16 +64,11 @@ export function CharacterCards({ list }: { list: Character[] }) {
                       <span className="eyebrow" style={{ color: c.color }}>
                         {c.name}
                       </span>
-                      <span className="mt-3 space-y-2 text-[13px] leading-relaxed text-ink/85 lg:mt-2 lg:text-[12px] xl:mt-3 xl:text-[13px]">
-                        {c.body.map((p) => (
-                          <span key={p} className="block">
-                            {p}
-                          </span>
-                        ))}
-                      </span>
+                      <span className="mt-3 block text-[10px] font-semibold uppercase tracking-[0.18em] text-earth/55">Represents</span>
+                      <span className="mt-1 block text-[13px] leading-relaxed text-ink/85 lg:text-[12px] xl:text-[13px]">{c.represents}</span>
                       <span className="mt-auto block pt-4">
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-earth/55">Represents</span>
-                        <span className="hand mt-1 block text-[1.2rem] leading-snug text-burgundy lg:text-[1.05rem] xl:text-[1.2rem]">{c.represents}</span>
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-earth/55">In Casita</span>
+                        <span className="hand mt-1 block text-[1.15rem] leading-snug text-burgundy lg:text-[1.02rem] xl:text-[1.15rem]">{c.inspired}</span>
                       </span>
                     </span>
                   </span>

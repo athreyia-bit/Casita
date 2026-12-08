@@ -3,8 +3,9 @@ import type { Media } from "./types";
 /**
  * THE INSPIRATION — Encanto, the Madrigal family and the Casita.
  *
- * Homepage section (Chapter I) that explains the emotional and conceptual
- * foundation of CASITA. All copy below is the designer's own.
+ * Homepage section (Chapter I): a house full of stories, the six
+ * characters and the "Family Madrigal" clip. All copy below is the
+ * designer's own.
  *
  * FILM STILLS: every `image` is left empty on purpose. Add your own
  * Encanto stills to /public/images/encanto/ and set, for example:
@@ -26,8 +27,10 @@ export type Character = {
   name: string;
   /** The burden, as a short title */
   title: string;
-  body: string[];
+  /** What the character represents (the designer's interpretation) */
   represents: string;
+  /** How that burden shaped the interior design */
+  inspired: string;
   /** Door / accent colour for this character, from the CASITA palette */
   color: string;
   portrait: FilmStill;
@@ -38,88 +41,76 @@ export const encantoIntro = {
   title: "A house full of stories.",
   lead: "My project takes its conceptual inspiration from Disney's Encanto and the Madrigal family.",
   body: [
-    "At the centre of the story is a magical house, Casita, which is more than just a physical shelter. It is alive, responsive and deeply connected to the people who inhabit it.",
-    "Behind the colourful celebrations, extraordinary gifts and seemingly perfect family lies a much more complicated reality. Every member of the Madrigal family carries their own expectations, emotional struggles and unspoken pressures.",
-    "Despite living together, the family gradually becomes disconnected from one another. The house, however, remains the one place that holds their shared memories, experiences and relationships.",
-    "It is through the Casita that the family eventually finds its way back to one another.",
+    "At the centre of the film is Casita, a magical house that is much more than a physical shelter. It is alive, responsive and deeply connected to the people who inhabit it.",
+    "Behind the colourful celebrations and extraordinary gifts, every member of the Madrigal family carries their own expectations, emotional struggles and unspoken pressures.",
+    "Although they live together, these individual burdens gradually create distance between them. The family struggles to communicate, understand one another and acknowledge what each person is going through.",
+    "It is ultimately through Casita, the place that holds their shared memories and experiences, that the family finds its way back to one another.",
   ],
   foundation:
-    "This became the foundation of my project: a space where families can reconnect, communicate and heal through shared experiences rather than conventional clinical interactions.",
-  stills: {
-    house: { slot: "Film still — the Madrigal house", note: "the Casita — a house that is alive" },
-    family: { slot: "Film still — the Madrigal family", note: "the Madrigals" },
-    courtyard: { slot: "Film still — the courtyard & flowers", note: "colour, flowers, celebration" },
-  } satisfies Record<string, FilmStill>,
+    "This became the foundation of my project: creating a space where families can reconnect, understand one another and heal together.",
+  /** The film stills for the collage, in order of size on the page */
+  stills: [
+    { slot: "Film still — the Madrigal Casita, exterior", note: "the Casita" },
+    { slot: "Film still — the family's doors", note: "a door for every member" },
+    { slot: "Film still — the courtyard & greenery", note: "the courtyard" },
+    { slot: "Film still — the living house & moving tiles", note: "a house that is alive" },
+    { slot: "Film still — the family together", note: "the Madrigals, together" },
+    { slot: "Film still — rebuilding Casita", note: "rebuilding, together" },
+  ] satisfies FilmStill[],
 };
 
 export const characters: Character[] = [
   {
     id: "abuela",
-    name: "Abuela",
+    name: "Abuela Alma",
     title: "The weight of expectations",
-    body: [
-      "Abuela carries the responsibility of protecting her family, preserving its legacy and ensuring that every generation lives up to the expectations built around the family's miracle.",
-      "Her desire to keep everyone together gradually becomes an overwhelming need to keep everything perfect.",
-    ],
-    represents: "Generational expectations, control and the pressure of holding a family together.",
+    represents: "Generational pressure, responsibility and the desire to hold a family together.",
+    inspired: "Her influence inspired The Nest, a space for family discussions, reflection and understanding.",
     color: "#722F3E",
-    portrait: { slot: "Portrait — Abuela", note: "Abuela" },
+    portrait: { slot: "Portrait — Abuela Alma", note: "Abuela Alma" },
   },
   {
     id: "bruno",
     name: "Bruno",
-    title: "The burden of being misunderstood",
-    body: [
-      "Bruno is isolated because others fear his visions. He becomes the family member nobody wants to talk about, despite his desire to belong.",
-      "His story reflects the emotional consequences of being misunderstood, excluded and unheard.",
-    ],
-    represents: "Isolation, judgement and the need for acceptance.",
+    title: "The misunderstood individual",
+    represents: "Isolation, misunderstanding and the emotional burden of being perceived differently.",
+    inspired: "His association with sand and visions inspired the tactile sand experience within The Dune.",
     color: "#68734B",
     portrait: { slot: "Portrait — Bruno", note: "Bruno" },
   },
   {
     id: "luisa",
     name: "Luisa",
-    title: "The one who carries everything",
-    body: [
-      "Luisa feels responsible for carrying the weight of everyone else's problems. She is expected to be strong at all times and struggles to acknowledge her own exhaustion.",
-    ],
-    represents: "Over-responsibility, emotional exhaustion and the inability to ask for help.",
+    title: "The pressure to be strong",
+    represents: "The expectation to carry everyone's responsibilities while hiding personal exhaustion.",
+    inspired: "Her story inspired the physical and emotional release aspects of The Dune.",
     color: "#C47750",
     portrait: { slot: "Portrait — Luisa", note: "Luisa" },
   },
   {
     id: "isabela",
     name: "Isabela",
-    title: "The pressure to be perfect",
-    body: [
-      "Isabela is expected to be flawless. Her outward perfection hides the pressure of constantly meeting other people's expectations rather than discovering who she wants to be.",
-    ],
-    represents: "Perfectionism, suppressed individuality and the need for self-expression.",
+    title: "The pressure of perfection",
+    represents: "The burden of always appearing perfect and meeting expectations.",
+    inspired: "Her story inspired Blooming Valley, where families can nurture plants and embrace growth without the pressure of perfection.",
     color: "#C98A7A",
     portrait: { slot: "Portrait — Isabela", note: "Isabela" },
   },
   {
     id: "dolores",
     name: "Dolores",
-    title: "The one who hears everything",
-    body: [
-      "Dolores hears everything around her but does not always have the freedom to express what she knows.",
-      "Her sensitivity and constant awareness of everyone else's conversations create a different kind of emotional burden.",
-    ],
-    represents: "Emotional restraint, overstimulation and the need for personal space and privacy.",
+    title: "The burden of hearing everything",
+    represents: "Emotional sensitivity and the experience of constantly absorbing the worries and conversations around her.",
+    inspired: "Her gift inspired the sound-based sensory experience within The Dune.",
     color: "#8F9773",
     portrait: { slot: "Portrait — Dolores", note: "Dolores" },
   },
   {
     id: "julieta",
     name: "Julieta",
-    title: "The constant caregiver",
-    body: [
-      "Julieta is the family's healer, always using her gift to care for others.",
-      "Her character can be interpreted as representing the emotional demands placed on people who continuously take care of everyone around them.",
-    ],
-    represents: "Caregiver fatigue, nurturing and the importance of receiving care too.",
+    title: "Healing through care",
+    represents: "Nurturing, comfort and the healing power of food.",
+    inspired: "Her story inspired The Hearth, where families can cook and share meals together.",
     color: "#B5843C",
     portrait: { slot: "Portrait — Julieta", note: "Julieta" },
   },
@@ -128,21 +119,8 @@ export const characters: Character[] = [
 export const charactersIntro = {
   eyebrow: "Six characters",
   title: "One family, different burdens.",
-  body: "Six members of the Madrigal family inspired this project. Hover over or tap a portrait to read the burden each one carries.",
-};
-
-export const underlyingProblem = {
-  eyebrow: "The underlying problem",
-  title: "A family under one roof, but not together.",
-  body: [
-    "Although the Madrigals share a home, each member experiences their own individual pressures.",
-    "The family's focus on expectations, responsibilities and maintaining an image of perfection gradually prevents honest communication.",
-    "Different generations experience different struggles, yet their emotional needs remain interconnected.",
-    "The problem is not that the family does not love one another. It is that they struggle to understand, acknowledge and communicate what each person is going through.",
-  ],
-  connection: "This is the connection to my family healing project.",
-  statement: "Living together does not always mean feeling connected.",
-  still: { slot: "Film still — the Madrigal family together", note: "together, and apart" } satisfies FilmStill,
+  body: "Six members of the Madrigal family inspired this project. Hover over or tap a portrait to read the burden each one carries, and the space it shaped in Casita.",
+  note: "These are my design interpretations of the characters, not claims that the film identifies any of them with a psychological condition.",
 };
 
 export const heartOfFamily = {
@@ -153,21 +131,7 @@ export const heartOfFamily = {
     "The family eventually reconnects through the shared experience of rebuilding their home. This is the idea behind my project name.",
     "I want my family healing centre to work in a similar way: rather than making families feel as though they are entering a conventional therapy facility, the environment should feel like a home.",
   ],
-  activitiesLead: "A place where family members can:",
-  activities: [
-    "Cook together.",
-    "Create together.",
-    "Play together.",
-    "Dance together.",
-    "Talk and reconnect.",
-    "Discover one another outside their usual family roles.",
-  ],
   statement: "The house becomes the medium through which healing happens.",
-  stills: [
-    { slot: "Film still — the Casita courtyard", note: "the courtyard" },
-    { slot: "Film still — the doors & colourful tiles", note: "doors & tiles" },
-    { slot: "Film still — rebuilding the Casita", note: "rebuilding, together" },
-  ] satisfies FilmStill[],
 };
 
 export const designConcept = {
@@ -199,13 +163,17 @@ export const designConcept = {
     "The concept is not about recreating the movie's magical house literally. It is about translating its emotional meaning into a real, functional healing environment.",
 };
 
-export const storyRooms = {
-  eyebrow: "Character-inspired rooms",
-  title: "Every room holds a story.",
-  body: [
-    "The six characters became more than narrative inspiration. Their individual emotional experiences informed the development of my spatial concept.",
-    "I have translated their personalities, emotional needs and struggles into different spaces within Casita. Each room has its own identity, atmosphere and experiential purpose.",
-    "The following section of my portfolio will explore how each character influenced the design of these individual spaces.",
-  ],
-  closing: "Different stories. Different struggles. One house that brings everyone together.",
+/** "A family, in all its colours": the official YouTube clip, first 77 seconds only */
+export const familyClip = {
+  eyebrow: "The Foundation · The family",
+  title: "A family, in all its colours.",
+  body: "Before understanding the spaces, it helps to understand the family that inspired them. The Madrigals are a reminder that every family holds different personalities, expectations, responsibilities and stories beneath one roof.",
+  /** Official upload on YouTube (DisneyMusicVEVO) */
+  videoId: "Yp5nPGWWMh4",
+  song: "The Family Madrigal",
+  start: 0,
+  /** Seconds: playback stops at 01:17 */
+  end: 77,
+  caption: "“The Family Madrigal” — from Disney's Encanto (2021) · 00:00–01:17",
+  note: "press play to meet the Madrigals",
 };

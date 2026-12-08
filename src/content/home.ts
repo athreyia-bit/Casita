@@ -28,12 +28,6 @@ export const problem: TextBlock & { emphasis: string; points: string[]; image: M
   image: photos.therapyRoom,
 };
 
-export const solution: TextBlock & { image: Media } = {
-  title: "Healing that happens in a home.",
-  body: "CASITA reimagines the family therapy centre as a retreat and workshop space: approachable, interactive and inclusive of every age. Families do not sit and wait to be treated — they cook, make, play, talk and rest together, in rooms designed to make reconnection feel natural.",
-  image: photos.dining,
-};
-
 export const philosophy = {
   quote:
     "The building should feel like a welcoming home rather than a clinical therapy centre.",
@@ -127,36 +121,35 @@ export const research = {
   notConducted: ["Surveys", "Interviews"],
 };
 
+/** The four generations; `needs` opens when a group is hovered or tapped */
 export const userGroups = [
   {
     name: "Children",
     age: "4–12 years",
-    needs: "[Needs, behaviours and spatial requirements]",
+    needs:
+      "Children need safe spaces for expression and play: places where feelings can come out through activity, at a scale that feels like their own.",
     image: photos.userChild,
   },
   {
     name: "Adolescents",
     age: "13–18 years",
-    needs: "[Needs, behaviours and spatial requirements]",
+    needs:
+      "Adolescents need opportunities for identity and emotional exploration: room to take part in family life while keeping a space of their own.",
     image: photos.userTeen,
   },
   {
     name: "Parents & Adults",
     age: "19–59 years",
-    needs: "[Needs, behaviours and spatial requirements]",
+    needs:
+      "Adults navigate relationships and family responsibilities: they need settings that let them step out of the role of carer and take part alongside their family.",
     image: photos.userAdult,
   },
   {
     name: "Elders",
     age: "60+ years",
-    needs: "[Needs, behaviours and spatial requirements]",
+    needs:
+      "Elders carry generational expectations and family traditions: they need comfortable, accessible places from which to share those traditions and join in.",
     image: photos.userElder,
-  },
-  {
-    name: "Facilitators & Staff",
-    age: "Adults, 21+",
-    needs: "[Needs, behaviours and spatial requirements]",
-    image: photos.userFacilitator,
   },
 ];
 
@@ -173,18 +166,12 @@ export const values = ["Family", "Belonging", "Memory", "Togetherness", "Home", 
    CHAPTER I — THE FOUNDATION (storybook sections)
    ────────────────────────────────────────────────────────────── */
 
-/** "The Story Behind CASITA": the problem and the solution, side by side */
+/** "The Story Behind CASITA": the opening and the problem */
 export const story = {
   title: "The story behind CASITA",
   intro:
     "Every house in a storybook begins with a family that needs it. This one begins with a question: what if family therapy felt less like an appointment, and more like coming home?",
   problemCaption: "Conventional one-on-one clinical therapy room — formal, individualised and structured around therapist-led conversation.",
-  solutionCaption: "A retreat where families make, play and talk together",
-  solutionPoints: [
-    "Approachable: a home, not an institution.",
-    "Workshop-based: activity first, conversation follows.",
-    "For every generation, at the same time.",
-  ],
 };
 
 /** "Understanding the Family": page 01 of the research journal */
@@ -217,7 +204,7 @@ export const problemIdentification = {
 export const userAnalysis = {
   title: "User analysis",
   intro:
-    "CASITA is designed for every generation of a family at once — and for the people who guide them. [Add your user analysis summary here.]",
+    "CASITA is designed to bring different generations of a family into one shared healing environment. Each age group experiences emotional pressures differently, yet their needs are often interconnected. Children need safe spaces for expression and play, adolescents need opportunities for identity and emotional exploration, adults navigate relationships and family responsibilities, while elders carry generational expectations and family traditions. The centre brings these different perspectives together through shared activities, individual expression and meaningful family interaction.",
 };
 
 /* "The Inspiration" (Encanto) lives in src/content/encanto.ts */

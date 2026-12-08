@@ -1,17 +1,11 @@
 import { Figure } from "@/components/gallery/Figure";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
-import { SmartImage } from "@/components/ui/SmartImage";
 import { Annotation } from "@/components/illustration/Annotation";
 import { Botanical } from "@/components/illustration/Botanical";
-import { DottedPath } from "@/components/illustration/DottedPath";
-import { WindowFrame } from "@/components/illustration/WindowFrame";
-import { problem, solution, story } from "@/content/home";
+import { problem, story } from "@/content/home";
 
 /**
- * Chapter I opens with two contrasting spreads: the problem, set as a
- * cool, rigid, clinical page; and the solution, set as a warm page seen
- * through one of the Casita's windows. A dotted path leads from one to
- * the other.
+ * Chapter I opens with the problem, set as a cool, rigid, clinical page.
  */
 export function StoryBehind() {
   return (
@@ -61,45 +55,6 @@ export function StoryBehind() {
           <Annotation arrow="up-left" arrowPosition="before" tone="text-[#3b3836]" className="absolute -bottom-12 right-4 md:right-16" rotate={-3}>
             one room, one voice at a time
           </Annotation>
-        </div>
-
-        {/* ── the path between them ─────────────────────── */}
-        <div className="relative mx-auto h-32 w-full max-w-3xl text-burgundy md:h-48">
-          <DottedPath d="M330 6 C 310 90 150 50 110 120 S 70 180 60 198" viewBox="0 0 400 200" className="absolute inset-0 h-full w-full" />
-          <Annotation className="absolute right-[4%] top-[50%] md:right-[16%]" delay={0.6} rotate={-5}>
-            what if it felt like home?
-          </Annotation>
-        </div>
-
-        {/* ── THE SOLUTION: warm, open, lived-in ────────── */}
-        <div className="relative grid items-center gap-12 md:grid-cols-12">
-          <div className="relative md:col-span-5 md:col-start-1">
-            <WindowFrame shape="arch" flowers="left" aspect="aspect-[4/5]">
-              <SmartImage media={solution.image} sizes="(min-width: 768px) 40vw, 100vw" className="absolute inset-0" />
-            </WindowFrame>
-            <p className="mt-6 font-serif text-sm italic text-earth/60">Fig. 02 — {story.solutionCaption}</p>
-          </div>
-
-          <Reveal className="paper-sheet relative rotate-[0.6deg] p-8 md:col-span-6 md:col-start-7 md:p-12">
-            <span aria-hidden className="tape -top-3 left-10 rotate-[-4deg]" />
-            <p className="eyebrow text-olive">The solution</p>
-            <h3 className="mt-5 text-[clamp(2rem,3.8vw,3.6rem)] leading-[1.02]">
-              {solution.title.split(" ").slice(0, -3).join(" ")}{" "}
-              <span className="serif-italic text-burgundy">{solution.title.split(" ").slice(-3).join(" ")}</span>
-            </h3>
-            <p className="mt-6 leading-relaxed text-earth/80">{solution.body}</p>
-            <ul className="mt-8 space-y-3">
-              {story.solutionPoints.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-[15px]">
-                  <span aria-hidden className="arch mt-1 h-4 w-3 shrink-0 border border-burgundy bg-terracotta/30" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <Annotation arrow="up-left" arrowPosition="before" className="mt-8" delay={0.5} rotate={-2} tone="text-olive">
-              activity before conversation
-            </Annotation>
-          </Reveal>
         </div>
       </div>
     </section>

@@ -21,7 +21,7 @@ export default function HomePage() {
       <HomeHero />
       <Marquee words={values} />
 
-      {/* CHAPTER I — the story behind CASITA (problem ↔ solution) */}
+      {/* CHAPTER I — the story behind CASITA (the problem) */}
       <StoryBehind />
 
       {/* Design philosophy */}
