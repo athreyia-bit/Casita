@@ -15,6 +15,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * thumbnails switch sheets within a type; clicking the sheet opens it in
  * the lightbox with zoom (+/−, double-click, drag to pan). Groups with
  * layout "compare" show all their drawings together, stacked and labelled.
+ * Groups with layout "floors" switch drawings with a labelled floor
+ * selector instead of thumbnails.
  * Each frame takes the drawing's own proportions when its size is known.
  * A group with an entry in `panels` shows that content full width instead
  * (e.g. the interactive adjacency matrix); its drawings stay one click away
@@ -35,6 +37,7 @@ export function DiagramViewer({
   const group = groups[g];
   const item = group.items[sheet] ?? group.items[0];
   const compare = group.layout === "compare";
+  const floors = group.layout === "floors";
   const custom = panels[group.id];
   const ratio = (m: { width?: number; height?: number }) => `${m.width ?? 16} / ${m.height ?? 11}`;
 
@@ -128,6 +131,22 @@ export function DiagramViewer({
               </motion.div>
             </AnimatePresence>
           ) : (
+          <>
+          {floors && (
+            <div role="group" aria-label="Choose a floor" className="mb-4 inline-flex rounded-full border border-ink/15 bg-paper p-1">
+              {group.items.map((it, i) => (
+                <button
+                  key={it.src}
+                  onClick={() => setSheet(i)}
+                  aria-pressed={i === sheet}
+                  className={`relative rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors md:px-5 md:text-[13px] ${i === sheet ? "text-paper" : "text-earth/60 hover:text-ink"}`}
+                >
+                  {i === sheet && <motion.span layoutId={`${idPrefix}-floor-pill`} className="absolute inset-0 rounded-full bg-burgundy" transition={{ duration: 0.35, ease }} />}
+                  <span className="relative">{it.caption ?? it.alt}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <button
             onClick={() => open(group.items, sheet)}
             style={{ aspectRatio: ratio(item) }}
@@ -143,13 +162,20 @@ export function DiagramViewer({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease }}
               >
-                <Image src={item.src} alt={item.alt} fill sizes="(min-width:1024px) 70vw, 100vw" unoptimized={item.src.endsWith(".svg")} className="object-contain" />
+                <Image src={item.src} alt={item.alt} fill sizes="(min-width:1024px) 70vw, 100vw" unoptimized={item.src.endsWith(".svg") || floors} className="object-contain" />
               </motion.div>
             </AnimatePresence>
             <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs text-paper opacity-90 transition group-hover:bg-burgundy">
               <Expand size={13} /> Enlarge
             </span>
           </button>
+          {floors && (
+            <p className="mt-3 flex items-baseline gap-3">
+              <span className="font-serif text-sm italic text-burgundy/80">{String(sheet + 1).padStart(2, "0")}</span>
+              <span className="eyebrow text-ink">{item.caption ?? item.alt}</span>
+            </p>
+          )}
+          </>
           )}
         </div>
         <div className="flex flex-col lg:col-span-3">
@@ -162,7 +188,7 @@ export function DiagramViewer({
               </p>
             </motion.div>
           </AnimatePresence>
-          {!compare && group.items.length > 1 && (
+          {!compare && !floors && group.items.length > 1 && (
             <div className="mt-8">
               <p className="eyebrow mb-3 text-earth/45">Sheets</p>
               <div className="grid grid-cols-3 gap-2 lg:grid-cols-2">
@@ -180,7 +206,7 @@ export function DiagramViewer({
               </div>
             </div>
           )}
-          {!compare && (
+          {!compare && !floors && (
             <p className="mt-auto pt-8 font-serif text-sm italic text-earth/60">
               <Rich text={item.caption ?? item.alt} />
             </p>

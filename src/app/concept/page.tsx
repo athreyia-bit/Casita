@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ConceptEvolution, SpatialTranslation } from "@/components/concept/ConceptEvolution";
-import { HorizontalParallels } from "@/components/concept/HorizontalParallels";
 import { MaterialBoard } from "@/components/concept/MaterialBoard";
 import { Moodboard } from "@/components/concept/Moodboard";
 import { NarrativeChapters } from "@/components/concept/NarrativeChapters";
@@ -62,29 +61,16 @@ export default function ConceptPage() {
         <SpatialTranslation />
       </section>
 
-      {/* Encanto inspiration */}
-      <section className="bg-ivory py-20 md:py-32">
-        <div className="container-x mb-12 md:mb-16">
-          <SectionHeading
-            number="3.2"
-            eyebrow="Inspiration — Disney's Encanto"
-            title="The Casita, read as architecture."
-            intro="The film is used as a lens, not a theme. Its ideas about a home — shelter, identity, gathering, memory and repair — become quiet spatial principles."
-          />
-        </div>
-        <HorizontalParallels />
-      </section>
-
       {/* Design narrative */}
       <section className="container-x py-20 md:py-32">
-        <SectionHeading number="3.3" eyebrow="Design narrative" title="The story the building tells." />
+        <SectionHeading number="3.2" eyebrow="Design narrative" title="The story the building tells." />
         <NarrativeChapters chapters={narrative} />
       </section>
 
       {/* Moodboard */}
       <section className="container-x py-20 md:py-32" id="moodboard">
         <SectionHeading
-          number="3.4"
+          number="3.3"
           eyebrow="Moodboard"
           title="Warm, worn, gathered."
           intro="The visual identity of a colourful Colombian colonial family home. Filter the board by theme, shuffle the collage or switch to an even grid. Click any image to see it large."
@@ -97,7 +83,7 @@ export default function ConceptPage() {
       {/* Palette */}
       <section className="py-20 md:py-32">
         <div className="container-x">
-          <SectionHeading number="3.5" eyebrow="Colour palette" title="Colours of earth and candlelight." intro={paletteIntro} />
+          <SectionHeading number="3.4" eyebrow="Colour palette" title="Colours of earth and candlelight." intro={paletteIntro} />
           <div className="mt-14 md:mt-20">
             <Palette swatches={palette} />
           </div>
@@ -109,7 +95,7 @@ export default function ConceptPage() {
       <section className="contours bg-sand/50 py-20 md:py-32" id="materials">
         <div className="container-x">
           <SectionHeading
-            number="3.6"
+            number="3.5"
             eyebrow="Material board & textures"
             title="Materials that feel like home."
             intro="Hover over a sample to lift it and read its label; click to see it larger."
@@ -124,7 +110,7 @@ export default function ConceptPage() {
       {/* Furniture & lighting */}
       <section className="py-20 md:py-32">
         <div className="container-x mb-4">
-          <SectionHeading number="3.7" eyebrow="Furniture & lighting inspiration" title="Things to gather around." intro={furnitureIntro} />
+          <SectionHeading number="3.6" eyebrow="Furniture & lighting inspiration" title="Things to gather around." intro={furnitureIntro} />
         </div>
         <Filmstrip items={furnitureAndLighting} />
       </section>

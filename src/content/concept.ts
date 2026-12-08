@@ -14,41 +14,7 @@ export const conceptIntro = {
   image: photos.candle,
 };
 
-/** The film → the space. Edit `translation` to describe your design move. */
-export const encantoParallels = [
-  {
-    motif: "The living house",
-    film: "The Casita moves, responds and cares for the family who live in it.",
-    translation: "[How the interior responds to its users — e.g. adaptable rooms, operable partitions.]",
-    image: photos.livingLight,
-  },
-  {
-    motif: "The doors",
-    film: "Each family member has a door of their own that opens onto a room shaped around them.",
-    translation: "[How individual identity is honoured — e.g. personal alcoves or age-specific rooms.]",
-    image: photos.consoleArch,
-  },
-  {
-    motif: "The courtyard",
-    film: "Life gathers in the central courtyard, with every room opening onto it.",
-    translation: "[How the plan gathers the family — e.g. a shared heart all spaces look onto.]",
-    image: photos.dining,
-  },
-  {
-    motif: "The candle",
-    film: "A single candle carries the family's story and is kept alight by all of them.",
-    translation: "[How memory and continuity are expressed — e.g. light, a hearth, a memory wall.]",
-    image: photos.candle,
-  },
-  {
-    motif: "The cracks",
-    film: "Rifts in the family appear as cracks in the walls — and are repaired together.",
-    translation: "[How repair and reconciliation are spatialised.]",
-    image: photos.plaster,
-  },
-];
-
-/** 3.3 Design narrative — three chapters, the designer's own words */
+/** 3.2 Design narrative — three chapters, the designer's own words */
 export const narrative = [
   {
     label: "Chapter I",
@@ -269,7 +235,7 @@ export const conceptClosing = {
   note: "Casita is not a literal recreation of Encanto. It is an architectural interpretation of its emotional message, translated into a workshop-based family healing environment.",
 };
 
-/** 3.4 Moodboard — a Colombian colonial family home, filtered by theme */
+/** 3.3 Moodboard — a Colombian colonial family home, filtered by theme */
 export const moodboard: MoodItem[] = [
   { ...refs.balconiesFlowers, size: "lg", tags: ["Architecture", "Colour", "Nature"], caption: "Timber balconies and flowers" },
   { ...refs.bougainvillea, size: "sm", tags: ["Nature", "Colour"], caption: "Bougainvillea pink" },
@@ -303,7 +269,7 @@ export const moodboard: MoodItem[] = [
 
 export const moodTags = ["All", "Architecture", "Colour", "Texture", "Nature", "Furniture", "Light", "Family", "Encanto"];
 
-/** 3.5 Colour palette */
+/** 3.4 Colour palette */
 export const palette: Swatch[] = [
   { name: "Bougainvillea", hex: "#8E354D", role: "Expressive, warm and inspired by Colombian flowering plants." },
   { name: "Terracotta", hex: "#C47750", role: "Grounding and earthy, representative of clay, brick and traditional roof tiles." },
@@ -328,7 +294,7 @@ export const paletteApplications = [
 export const paletteContinuity =
   "Warm Plaster and earthy neutrals run through every space as a shared background, so the house reads as one home. Each space then leans on its own accents — olive for The Highlands, terracotta and marigold for The Hearth, olive and jade for Blooming Valley — giving it a personality of its own without breaking the whole.";
 
-/** 3.6 Material board */
+/** 3.5 Material board */
 export const materialStrategy =
   "The material palette for Casita draws from the warmth and craftsmanship of Colombian colonial architecture. Natural stone, terracotta, timber, exposed brick and handmade ceramic details establish a connection to traditional materials, while woven cane and textured finishes introduce a tactile, home-like quality. The selection balances visual richness with durability, ease of maintenance and comfort across different age groups. Materials are chosen to make the spaces feel welcoming, expressive and connected to nature rather than clinical.";
 
@@ -376,7 +342,7 @@ export const materials: MaterialSample[] = [
   { code: "08C", category: "Soft materials", name: "Striped woven textile", shape: "fabric", texture: textures.stripedTextile, color: "#8E354D", application: "Cushions and soft furnishings", description: "A striped textile with a tactile, handmade finish." },
 ];
 
-/** 3.7 Furniture & lighting */
+/** 3.6 Furniture & lighting */
 export const furnitureIntro =
   "Furniture and lighting are selected to make Casita feel like a home rather than an institution. Communal timber tables, woven seating, comfortable upholstery and handcrafted details encourage families to gather naturally. Warm pendant lighting, soft ambient illumination and filtered daylight create intimate settings for conversation, creativity and shared activities. Each element prioritises comfort, flexibility and a sense of belonging.";
 

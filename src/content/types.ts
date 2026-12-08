@@ -134,8 +134,10 @@ export type DiagramGroup = {
    * "sheets" (default): one drawing at a time, with thumbnails to switch.
    * "compare": every drawing shown together, stacked and labelled with its
    * caption (e.g. ground floor above first floor).
+   * "floors": one drawing at a time, switched with a labelled selector
+   * (e.g. Ground Floor Plan / First Floor Plan) using each caption.
    */
-  layout?: "sheets" | "compare";
+  layout?: "sheets" | "compare" | "floors";
 };
 
 /** One space in the adjacency matrix, keyed by its letter on the sheet. */

@@ -1,11 +1,9 @@
-import { diagram } from "./media";
 import type { AdjacencyMatrixData, DiagramGroup, Media } from "./types";
 
 /**
  * ZONING, ADJACENCY & PLANS
- * Each group becomes a tab in the diagram viewer. The zoning, bubble and
- * adjacency tabs use the student's own drawings (public/diagrams/*.jpg);
- * the plan sets below are still SVG placeholders to replace.
+ * Each group becomes a tab in the diagram viewer. Every tab uses the
+ * student's own drawings (public/diagrams/*.jpg), shown exactly as drawn.
  */
 
 export const planningIntro = {
@@ -79,6 +77,30 @@ export const diagramGroups: DiagramGroup[] = [
       ),
     ],
   },
+  {
+    id: "plans",
+    label: "Plans",
+    title: "Floor plans",
+    description:
+      "The ground-floor and first-floor plans. Choose a floor to view it, and click the plan to open it full-screen and zoom in to read the detail.",
+    layout: "floors",
+    items: [
+      drawing(
+        "plan-ground-floor.jpg",
+        1056,
+        583,
+        "Ground-floor plan of CASITA: main entrance, reception, The Highlands with its landscaped pool, the staff area, storage, The Hearth with its dining table, The Nest, the female, male and accessibility WCs, two stairs, and Blooming Valley along the garden edge.",
+        "Ground Floor Plan",
+      ),
+      drawing(
+        "plan-first-floor.jpg",
+        1052,
+        572,
+        "First-floor plan of CASITA: The Maker's Room with its long table, The Dune, The Play Den, The Dance Hall, the female, male and accessibility WCs, two stairs, the void over the ground floor, and Quiet Valley along the garden edge.",
+        "First Floor Plan",
+      ),
+    ],
+  },
 ];
 
 /**
@@ -149,42 +171,3 @@ export const adjacencyMatrix: AdjacencyMatrixData = {
   footnote:
     "Planning note: Ratings are design recommendations based on the current zoning; verify against final circulation, acoustic and service requirements.",
 };
-
-export type PlanSet = { id: string; label: string; drawings: Media[] };
-
-export const plans: PlanSet[] = [
-  {
-    id: "conceptual",
-    label: "Conceptual Layout",
-    drawings: [diagram("conceptual-layout.svg", "Conceptual layout", "Conceptual layout")],
-  },
-  {
-    id: "floor",
-    label: "Floor Plans",
-    drawings: [
-      diagram("floor-plan-ground.svg", "Ground floor plan", "Ground floor plan"),
-      diagram("floor-plan-first.svg", "First floor plan", "First floor plan"),
-    ],
-  },
-  {
-    id: "furniture",
-    label: "Furniture Layout",
-    drawings: [diagram("furniture-layout.svg", "Furniture layout plan", "Furniture layout")],
-  },
-  {
-    id: "detail",
-    label: "Detailed Plans",
-    drawings: [
-      diagram("detail-plan.svg", "Detailed plan", "Detail plan — [space]"),
-      diagram("detail-plan.svg", "Detailed plan", "Detail plan — [space]"),
-    ],
-  },
-  {
-    id: "sections",
-    label: "Sections",
-    drawings: [
-      diagram("section-aa.svg", "Section A–A", "Section A–A"),
-      diagram("section-bb.svg", "Section B–B", "Section B–B"),
-    ],
-  },
-];

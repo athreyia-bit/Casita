@@ -130,91 +130,6 @@ function planBase(furnish = false, label = true) {
   }
   return s;
 }
-const dim = (x1, y, x2, label) =>
-  `<g stroke="${C.ink}" stroke-opacity=".6"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y - 10}" x2="${x1}" y2="${y + 10}"/><line x1="${x2}" y1="${y - 10}" x2="${x2}" y2="${y + 10}"/></g>${text((x1 + x2) / 2, y - 10, label, { size: 14 })}`;
-
-function conceptual(file) {
-  const blobs = [
-    [460, 380, 240, 170, C.terracotta, "[Welcome]"],
-    [820, 560, 230, 210, C.candle, "[Heart]"],
-    [1170, 360, 200, 150, C.sage, "[Retreat]"],
-    [500, 760, 200, 110, C.rose, "[Play]"],
-    [1160, 760, 210, 120, C.sage, "[Reflect]"],
-  ];
-  const body =
-    blobs
-      .map(([x, y, rx, ry, c, n]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>${text(x, y + 10, n, { size: 30, font: SERIF, style: 'font-style="italic"' })}`)
-      .join("") +
-    `<path d="M460 380 C620 420 680 520 820 560 C960 600 1040 420 1170 360 M820 560 C720 680 600 720 500 760 M820 560 C940 700 1040 740 1160 760" fill="none" stroke="${C.ink}" stroke-width="2" stroke-opacity=".6"/>`;
-  save(file, frame("Conceptual layout", file, body));
-}
-
-function floor(file, title, variant) {
-  let body = planBase(false, true);
-  if (variant) body = body.replaceAll("[Room 0", "[Room 1");
-  body += dim(160, 100, 1460, "[overall dimension]") + `<rect x="1460" y="300" width="0" height="0"/>`;
-  body += `<g stroke="${C.terracotta}" stroke-width="2"><line x1="120" y1="640" x2="1500" y2="640" stroke-dasharray="30 8 4 8"/></g>${text(110, 630, "A", { size: 22, weight: 700, fill: C.terracotta })}${text(1510, 630, "A", { size: 22, weight: 700, fill: C.terracotta })}`;
-  save(file, frame(title, file, body));
-}
-
-function furniture(file) {
-  save(file, frame("Furniture layout", file, planBase(true, true)));
-}
-
-function detail(file) {
-  let body = `<rect x="260" y="160" width="1000" height="680" fill="none" stroke="${C.ink}" stroke-width="12"/>`;
-  body += `<g fill="${C.terracotta}" fill-opacity=".16" stroke="${C.terracotta}" stroke-width="2">
-    <rect x="320" y="220" width="420" height="120" rx="12"/><rect x="360" y="380" width="300" height="180" rx="8"/>
-    <circle cx="1000" cy="420" r="130"/><rect x="1120" y="200" width="100" height="600"/>
-    <path d="M320 840 v-160 a120 120 0 0 1 240 0 v160" fill="none"/></g>`;
-  body += `<g stroke="${C.ink}" stroke-opacity=".25">${Array.from({ length: 24 }, (_, i) => `<line x1="${280 + i * 40}" y1="600" x2="${280 + i * 40}" y2="820"/>`).join("")}</g>`;
-  body += dim(260, 120, 1260, "[width]") + dim(260, 890, 760, "[dimension]") + dim(760, 890, 1260, "[dimension]");
-  body += [[540, 280, "[Built-in seat]"], [510, 470, "[Table]"], [1000, 425, "[Activity zone]"], [1170, 500, "[Storage]"], [440, 760, "[Arched niche]"]]
-    .map(([x, y, s]) => text(x, y, s, { size: 18, font: SERIF, style: 'font-style="italic"' }))
-    .join("");
-  save(file, frame("Detailed plan", file, body));
-}
-
-// A generic building section: two storeys, a pitched tiled roof and a
-// courtyard void. Every label is a placeholder.
-function section(file, title, variant = 0) {
-  const g0 = 820; // ground line
-  const l1 = 560; // first floor
-  const eave = 330;
-  const x0 = 220;
-  const x1 = 1380;
-  const court = variant ? [700, 900] : [620, 820];
-  let body = "";
-  // ground + hatch
-  body += `<path d="M120 ${g0} H1480" stroke="${C.ink}" stroke-width="3"/>`;
-  body += `<g stroke="${C.ink}" stroke-opacity=".3">${Array.from({ length: 34 }, (_, i) => `<line x1="${130 + i * 40}" y1="${g0 + 4}" x2="${110 + i * 40}" y2="${g0 + 24}"/>`).join("")}</g>`;
-  // slabs + walls (cut elements, poché)
-  body += `<g fill="${C.ink}">
-    <rect x="${x0}" y="${eave}" width="18" height="${g0 - eave}"/><rect x="${x1 - 18}" y="${eave}" width="18" height="${g0 - eave}"/>
-    <rect x="${x0}" y="${l1}" width="${court[0] - x0}" height="14"/><rect x="${court[1]}" y="${l1}" width="${x1 - court[1]}" height="14"/>
-    <rect x="${x0}" y="${g0 - 14}" width="${x1 - x0}" height="14"/>
-  </g>`;
-  // roof
-  body += `<path d="M${x0 - 60} ${eave + 10} L${(x0 + x1) / 2} ${eave - 150} L${x1 + 60} ${eave + 10}" fill="${C.terracotta}" fill-opacity=".22" stroke="${C.terracotta}" stroke-width="4"/>`;
-  // courtyard void, arched openings, balcony
-  body += `<rect x="${court[0]}" y="${eave + 20}" width="${court[1] - court[0]}" height="${g0 - eave - 34}" fill="${C.sage}" fill-opacity=".14"/>`;
-  body += `<g fill="none" stroke="${C.ink}" stroke-width="2">
-    ${[x0 + 120, x1 - 260].map((x) => `<path d="M${x} ${g0 - 14} v-110 a50 50 0 0 1 100 0 v110"/>`).join("")}
-    ${[x0 + 140, x1 - 240].map((x) => `<rect x="${x}" y="${l1 - 170}" width="60" height="120"/>`).join("")}
-    <path d="M${x0 - 40} ${l1} h40 M${x0 - 40} ${l1 - 46} h40 v46" />
-  </g>`;
-  // people for scale
-  body += `<g fill="${C.stone}" fill-opacity=".55">${[[court[0] + 40, g0 - 14], [court[0] + 90, g0 - 14], [x1 - 380, l1]].map(([x, y]) => `<circle cx="${x}" cy="${y - 150}" r="11"/><rect x="${x - 11}" y="${y - 136}" width="22" height="122" rx="9"/>`).join("")}</g>`;
-  // levels
-  body += [[g0, "[+0.00]"], [l1, "[+ first floor]"], [eave, "[+ eaves]"]]
-    .map(([y, s]) => `<path d="M1400 ${y} h60" stroke="${C.terracotta}" stroke-width="2"/>${text(1470, y + 6, s, { anchor: "start", size: 15, fill: C.terracotta })}`)
-    .join("");
-  body += [[x0 + 210, l1 + 140, "[Space]"], [x1 - 240, l1 + 140, "[Space]"], [(court[0] + court[1]) / 2, l1 - 20, "[Courtyard]"], [x0 + 210, eave + 120, "[Space]"], [x1 - 240, eave + 120, "[Space]"]]
-    .map(([x, y, s]) => text(x, y, s, { size: 20, font: SERIF, style: 'font-style="italic"' }))
-    .join("");
-  body += text(800, 120, variant ? "SECTION B–B" : "SECTION A–A", { size: 16, ls: 4, weight: 700 });
-  save(file, frame(title, file, body));
-}
 
 function caseZoning(file) {
   zoning(file, "Case study — zoning analysis", 1);
@@ -247,13 +162,6 @@ function contours() {
 
 // Zoning, bubble diagrams and the adjacency matrix are the student's own
 // drawings (public/diagrams/*.jpg), so they are no longer generated here.
-conceptual("conceptual-layout.svg");
-floor("floor-plan-ground.svg", "Ground floor plan", 0);
-floor("floor-plan-first.svg", "First floor plan", 1);
-furniture("furniture-layout.svg");
-detail("detail-plan.svg");
-section("section-aa.svg", "Section A–A", 0);
-section("section-bb.svg", "Section B–B", 1);
 caseZoning("case-zoning.svg");
 save("case-circulation.svg", frameCirc("case-circulation.svg"));
 contours();

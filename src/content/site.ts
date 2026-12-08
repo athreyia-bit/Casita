@@ -59,10 +59,10 @@ export const nav: NavItem[] = [
   {
     href: "/planning",
     label: "The Blueprint",
-    subtitle: "Zoning · Adjacency · Plans & Sections",
+    subtitle: "Zoning · Adjacency · Plans",
     numeral: "IV",
     number: "04",
-    blurb: "Zoning, adjacency, circulation and the drawn plans and sections.",
+    blurb: "Zoning, adjacency and the floor plans.",
     cover: photos.stair,
     doorImage: photos.doorBlueprint,
   },

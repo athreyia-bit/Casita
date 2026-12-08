@@ -6,19 +6,11 @@ import { NextChapter } from "@/components/sections/NextChapter";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { photos } from "@/content/media";
-import { adjacencyMatrix, diagramGroups, planningIntro, plans } from "@/content/planning";
+import { adjacencyMatrix, diagramGroups, planningIntro } from "@/content/planning";
 
 export const metadata: Metadata = { title: "IV · The Blueprint — Zoning, Adjacency & Plans" };
 
 export default function PlanningPage() {
-  const planGroups = plans.map((p) => ({
-    id: p.id,
-    label: p.label,
-    title: p.label,
-    description: "[Describe this drawing set — what it shows and the key decisions it records.]",
-    items: p.drawings,
-  }));
-
   return (
     <>
       <PageHero
@@ -47,7 +39,7 @@ export default function PlanningPage() {
         <SectionHeading
           number="4.1"
           eyebrow="Diagrams"
-          title="Zoning, bubbles and adjacency."
+          title="Zoning, bubbles, adjacency and plans."
           intro="Choose a diagram type to view it large. Click a drawing to open it full-screen and zoom in to read the detail."
         />
         <div className="mt-14 md:mt-20">
@@ -56,18 +48,6 @@ export default function PlanningPage() {
             idPrefix="diagrams"
             panels={{ adjacency: <AdjacencyMatrix data={adjacencyMatrix} /> }}
           />
-        </div>
-      </section>
-
-      <section className="container-x py-20 md:py-28">
-        <SectionHeading
-          number="4.2"
-          eyebrow="Layouts & plans"
-          title="From diagram to drawing."
-          intro="Conceptual layouts, floor plans, furniture layouts and detailed plans. Every sheet opens full-screen."
-        />
-        <div className="mt-14 md:mt-20">
-          <DiagramViewer groups={planGroups} idPrefix="plans" />
         </div>
       </section>
 

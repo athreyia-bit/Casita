@@ -7,7 +7,7 @@ The website for **CASITA**, a psychology-based family retreat and workshop centr
 | I · The Foundation | `/` | the story behind CASITA (the problem), research journal (incl. user analysis), The Inspiration (Encanto + the Family Madrigal clip), Enter CASITA |
 | II · The Discovery | `/case-studies` | literature + live case studies |
 | III · The Soul of Casita | `/concept` | concept evolution, five character-inspired spaces, design narrative, moodboard, colour palette, material board, furniture & lighting |
-| IV · The Blueprint | `/planning` | zoning, adjacency, plans and sections |
+| IV · The Blueprint | `/planning` | zoning, bubble diagrams, adjacency and floor plans |
 | V · Step Inside | `/renders` | 3D model (to come) and renderings |
 
 Chapter names, numerals and subtitles live in `nav` in `src/content/site.ts`.
@@ -61,7 +61,7 @@ src/
     home.ts           hero, problem, solution, philosophy, research, users, insights
     encanto.ts        The Inspiration: Encanto story, six characters, film-still slots
     caseStudies.ts    Literature Study 1 (Maggie's Manchester), Literature Study 2 (Compos Mentis), Live Case Study (Amaha)
-    concept.ts        concept evolution, five spaces, In Encanto/In Casita table, Encanto parallels, design narrative, moodboard, palette (+ per-space use), material samples, furniture & lighting
+    concept.ts        concept evolution, five spaces, In Encanto/In Casita table, design narrative, moodboard, palette (+ per-space use), material samples, furniture & lighting
     planning.ts       diagram groups, adjacency matrix data, plan sets
     renders.ts        renders, model ↔ render comparison, model views
     types.ts          shapes of the content above
@@ -105,9 +105,9 @@ Search the project for `[` inside `src/content` to find every remaining gap.
 Every temporary photo is from Unsplash and marked `placeholder: true`. Once all of them are replaced, you can delete the `images.remotePatterns` entry in `next.config.ts`.
 
 ### Drawings (zoning, adjacency, plans)
-The *Zoning, bubbles and adjacency* viewer (section 4.1 on `/planning`) has three tabs: Functional Zoning, Bubble Diagram (ground and first floor shown together) and Adjacency Matrix. They use the student's own drawings in `public/diagrams/` (`functional-zoning.jpg`, `bubble-ground-floor.jpg`, `bubble-first-floor.jpg`, `adjacency-matrix.jpg`), listed in `diagramGroups` in `planning.ts` with their pixel sizes so each frame keeps the drawing's proportions. The Adjacency Matrix tab shows the interactive matrix (below) instead of the image. A group with `layout: "compare"` shows all its drawings stacked and labelled with their captions instead of one sheet at a time. To swap in a sharper scan, overwrite the file and update its width and height.
+The *Zoning, bubbles, adjacency and plans* viewer (section 4.1 on `/planning`) has four tabs: Functional Zoning, Bubble Diagram (ground and first floor shown together), Adjacency Matrix and Plans. They use the student's own drawings in `public/diagrams/` (`functional-zoning.jpg`, `bubble-ground-floor.jpg`, `bubble-first-floor.jpg`, `adjacency-matrix.jpg`, `plan-ground-floor.jpg`, `plan-first-floor.jpg`), listed in `diagramGroups` in `planning.ts` with their pixel sizes so each frame keeps the drawing's proportions. The Adjacency Matrix tab shows the interactive matrix (below) instead of the image. A group with `layout: "compare"` shows all its drawings stacked and labelled with their captions instead of one sheet at a time. The Plans tab uses `layout: "floors"`: one plan at a time, labelled, with a Ground Floor Plan / First Floor Plan selector (the labels are the drawings' captions). The plan images are the designer's originals, unedited. To swap in a sharper scan, overwrite the file and update its width and height.
 
-Export your drawings as PNG, JPG or SVG. Either overwrite the files in `public/diagrams/` with the same names, or point the `diagram("…")` entries in `planning.ts`, `concept.ts` and `caseStudies.ts` at your new files. Drawings are shown with `object-contain`, so nothing gets cropped. In the lightbox they can be zoomed (+/−, double-click, drag to pan).
+Export your drawings as PNG, JPG or SVG. Either overwrite the files in `public/diagrams/` with the same names, or point the entries in `planning.ts` at your new files. Drawings are shown with `object-contain`, so nothing gets cropped. In the lightbox they can be zoomed (+/−, double-click, drag to pan).
 
 ### Adjacency matrix
 The *Adjacency Matrix* tab is an interactive copy of the student's matrix sheet (`public/diagrams/adjacency-matrix.jpg`), which stays the source of truth and opens full size from **View original sheet**. Its data is `adjacencyMatrix` in `src/content/planning.ts`. The data was read from the sheet cell by cell: 18 spaces (A–J ground floor, K–R first floor) and 57 non-neutral pairs (17 essential, 36 desirable, 4 keep apart), plus the legend, design notes and planning note word for word.
@@ -126,14 +126,14 @@ Visitors can hover over or tap a cell to read a relationship, hover a room to tr
 - `spatialTranslation` holds the *In Encanto / In Casita* table (Fig. 3.2). `conceptClosing` holds the closing statement.
 - **Film stills:** these work the same way as on the homepage (see below). Character portraits are shared with `src/content/encanto.ts`, so setting a portrait's `image` there fills it on both pages. The other slots (the mountains, Abuela with the family, Julieta cooking, Isabela's flowers, sand textures, a Colombian mountain landscape) are set in `characterSpaces[].stills`.
 
-### Chapter III, sections 3.3–3.7 (`/concept`)
+### Chapter III, sections 3.2–3.6 (`/concept`)
 All text and data is in `src/content/concept.ts`. The photos are listed once in `src/content/media.ts`, under `refs` (moodboard and furniture references) and `textures` (material close-ups). They are Unsplash photographs chosen for the Colombian colonial / Encanto direction, and any of them can be swapped for your own images.
 
-- **3.3 Design narrative:** `narrative` holds three chapters (label, title, subtitle, body). Each has a small hand-drawn line sketch (`NarrativeChapters.tsx`), joined by a dotted path.
-- **3.4 Moodboard:** `moodboard` and `moodTags`. The tags are Architecture, Colour, Texture, Nature, Furniture, Light, Family and Encanto, and they drive the filters.
-- **3.5 Colour palette:** `palette` holds six colours. Clicking a swatch copies its hex (with a fallback for browsers that block the clipboard API). `paletteApplications` and `paletteContinuity` show how each space uses the palette.
-- **3.6 Material board:** `materials` holds 22 samples in the 8 `materialGroups`. Each sample has a `shape` (chip, slab, tile, plank, brick, disc, rooftile, fabric) that sets how it is cut on the board, and an optional `tint` (e.g. the terracotta-toned plaster). On desktop the samples sit on one composed board. Their positions are the `layout` table in `MaterialBoard.tsx`, so add an entry there for any new sample. On phones and tablets they are grouped by material. Hovering a sample lifts it and shows its label; clicking opens it in the lightbox. No manufacturers or specifications are listed, only the intended use.
-- **3.7 Furniture & lighting:** `furnitureIntro` and `furnitureAndLighting` (each with a short caption) feed the existing carousel.
+- **3.2 Design narrative:** `narrative` holds three chapters (label, title, subtitle, body). Each has a small hand-drawn line sketch (`NarrativeChapters.tsx`), joined by a dotted path.
+- **3.3 Moodboard:** `moodboard` and `moodTags`. The tags are Architecture, Colour, Texture, Nature, Furniture, Light, Family and Encanto, and they drive the filters.
+- **3.4 Colour palette:** `palette` holds six colours. Clicking a swatch copies its hex (with a fallback for browsers that block the clipboard API). `paletteApplications` and `paletteContinuity` show how each space uses the palette.
+- **3.5 Material board:** `materials` holds 22 samples in the 8 `materialGroups`. Each sample has a `shape` (chip, slab, tile, plank, brick, disc, rooftile, fabric) that sets how it is cut on the board, and an optional `tint` (e.g. the terracotta-toned plaster). On desktop the samples sit on one composed board. Their positions are the `layout` table in `MaterialBoard.tsx`, so add an entry there for any new sample. On phones and tablets they are grouped by material. Hovering a sample lifts it and shows its label; clicking opens it in the lightbox. No manufacturers or specifications are listed, only the intended use.
+- **3.6 Furniture & lighting:** `furnitureIntro` and `furnitureAndLighting` (each with a short caption) feed the existing carousel.
 
 ### Research journal (homepage, pages 01–02)
 `problemIdentification` (three barriers plus the design opportunity) and `research` (four methods and the research scope: 2 literature sources, 2 precedent studies, 1 live case study; surveys and interviews not conducted) in `src/content/home.ts`.
@@ -202,7 +202,7 @@ Colours inside the illustrations use the brand palette. The house's colours are 
 - **Type:** Cormorant Garamond (headings), DM Sans (body), Caveat (handwritten annotations, class `hand`).
 - **Paper:** `paper-sheet` (ruled journal page), `paper-plain`, `print` (photo print) and `tape` utility classes in `globals.css`.
 - **Encanto, kept subtle:** arched "Casita door" frames, a candle-flame mark, chapter doors that swing open, and the film's ideas (doors, courtyard, candle, cracks) presented as spatial principles. The homepage *Inspiration* section names the six characters that shaped the concept, styled as a design journal rather than a fan page.
-- **Motion:** clip-path image reveals, masked headline reveals, a parallax hero, a pinned horizontal "film to floor plan" sequence, a one-time intro loader per session, and page fades. Visitors with "reduce motion" turned on get static versions.
+- **Motion:** clip-path image reveals, masked headline reveals, a parallax hero, a one-time intro loader per session, and page fades. Visitors with "reduce motion" turned on get static versions.
 - **Accessibility:** skip link, keyboard-operable lightbox / slideshow / compare slider, ARIA tabs and states, visible focus rings, alt text on every image.
 
 The concept is inspired by Disney's *Encanto*. This is an academic project and isn't affiliated with Disney. Any film stills added to `public/images/encanto/` are used for academic reference only.
